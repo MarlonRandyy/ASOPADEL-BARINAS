@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Panel del Administrador{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">ASO PADEL</div>
+    <nav>
+      <a href="{% url 'core:admin_dashboard' %}">📊 Dashboard</a>
+      <a href="{% url 'core:admin_noticias_list' %}">📰 Noticias</a>
+      <a href="{% url 'core:admin_canchas_list' %}">🏟️ Canchas</a>
+      <a href="{% url 'core:admin_torneos_list' %}">🏆 Torneos</a>
+      <a href="{% url 'core:admin_player_list' %}">🎾 Jugadores</a>
+      <a href="{% url 'core:admin_arbitros_list' %}">👨‍⚖️ Árbitros</a>
+    </nav>
+    <div class="admin-user">
+      <span>👋 Bienvenido, {{ user.first_name }}</span>
+      <form method="POST" action="{% url 'users:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-rojo">🔓 Cerrar sesión</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="panel-admin">
+    <h2>🛠️ Panel del Administrador</h2>
+    <p class="subtitulo">Tu visión define el juego. Cada ajuste es una decisión narrativa.</p>
+
+    <!-- Métricas -->
+    <section class="metricas-grid section-mt">
+      <div class="card-metrica">🎾<span>{{ total_jugadores }}</span><p>Jugadores</p></div>
+      <div class="card-metrica">👨‍⚖️<span>{{ total_arbitros }}</span><p>Árbitros</p></div>
+      <div class="card-metrica">🏟️<span>{{ total_canchas }}</span><p>Canchas</p></div>
+      <div class="card-metrica">🏆<span>{{ total_torneos }}</span><p>Torneos</p></div>
+    </section>
+
+    <!-- Hero -->
+    <section class="section-mt">
+      <h3>🎨 Hero del Home</h3>
+      <p>Edita el mensaje principal que aparece en la página de inicio.</p>
+      <a href="{% url 'core:admin_edit_hero' %}" class="btn btn-azul">🖋️ Editar Hero</a>
+    </section>
+
+    <!-- Noticias -->
+    <section class="section-mt">
+      <h3>📰 Noticias y comunicados</h3>
+      <p>Publica novedades, eventos o mensajes para la comunidad.</p>
+      <a href="{% url 'core:admin_noticias_list' %}" class="btn btn-azul">📚 Ver noticias</a>
+      <a href="{% url 'core:admin_create_noticia' %}" class="btn btn-verde">➕ Crear noticia</a>
+    </section>
+
+    <!-- Árbitros -->
+    <section class="section-mt">
+      <h3>👨‍⚖️ Gestión de árbitros</h3>
+      <a href="{% url 'core:admin_arbitros_list' %}" class="btn btn-azul">Ver árbitros</a>
+      <a href="{% url 'core:admin_create_arbitro' %}" class="btn btn-verde">Crear árbitro</a>
+    </section>
+
+    <!-- Torneos -->
+    <section class="section-mt">
+      <h3>🏆 Gestión de torneos</h3>
+      <a href="{% url 'core:admin_torneos_list' %}" class="btn btn-azul">Ver torneos</a>
+      <a href="{% url 'core:admin_create_tournament' %}" class="btn btn-verde">Crear torneo</a>
+    </section>
+
+    <!-- Canchas -->
+    <section class="section-mt">
+      <h3>🏟️ Gestión de canchas</h3>
+      <a href="{% url 'core:admin_canchas_list' %}" class="btn btn-azul">Ver canchas</a>
+      <a href="{% url 'core:admin_create_court' %}" class="btn btn-verde">Registrar cancha</a>
+    </section>
+
+    <!-- Jugadores -->
+    <section class="section-mt">
+      <h3>🎾 Gestión de jugadores</h3>
+      <a href="{% url 'core:admin_player_list' %}" class="btn btn-azul">Ver jugadores</a>
+      <a href="{% url 'core:admin_create_player' %}" class="btn btn-verde">Crear jugador</a>
+    </section>
+  </main>
+</div>
+{% endblock %}

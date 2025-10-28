@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Panel del Jugador{% endblock %}
+
+{% block content %}
+<div class="panel-admin">
+  <header class="barra-panel">
+    <nav>
+      <span>👋 Bienvenido, {{ user.first_name }}</span>
+      <form method="POST" action="{% url 'users:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-rojo">🔓 Cerrar sesión</button>
+      </form>
+    </nav>
+  </header>
+
+  <h2>🏓 Panel del Jugador</h2>
+  <p class="subtitulo">Tu evolución deportiva comienza aquí. Este panel te conecta con tus torneos, reservas y estadísticas.</p>
+
+  <section class="section-mt">
+    <h3>🎯 Torneos inscritos</h3>
+    {% if torneos %}
+      <ul class="lista-ranking">
+        {% for torneo in torneos %}
+          <li><strong>{{ torneo.nombre }}</strong> — {{ torneo.categoria }}<br>Del {{ torneo.fecha_inicio }} al {{ torneo.fecha_fin }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No estás inscrito en ningún torneo actualmente.</p>
+    {% endif %}
+  </section>
+
+  <section class="section-mt">
+    <h3>📅 Reservar cancha</h3>
+    <p>Elige fecha, hora y cancha para reservar tu espacio en el juego.</p>
+    <a href="{% url 'core:player_reserve_court' %}" class="btn btn-verde">Reservar ahora</a>
+  </section>
+
+  <section class="section-mt">
+    <h3>🧾 Reservas activas</h3>
+    {% if reservas %}
+      <ul class="lista-ranking">
+        {% for reserva in reservas %}
+          <li><strong>{{ reserva.cancha.nombre }}</strong> — {{ reserva.fecha }}<br>{{ reserva.hora_inicio }} a {{ reserva.hora_fin }} ({{ reserva.estado }})</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No tienes reservas activas.</p>
+    {% endif %}
+  </section>
+
+  <section class="section-mt">
+    <h3>📊 Estadísticas personales</h3>
+    {% if estadisticas %}
+      <ul class="lista-ranking">
+        <li>Partidos jugados: {{ estadisticas.partidos_jugados }}</li>
+        <li>Victorias: {{ estadisticas.victorias }}</li>
+        <li>Promedio de victorias: {{ estadisticas.promedio_victorias }}%</li>
+      </ul>
+    {% else %}
+      <p>Aún no tienes estadísticas registradas.</p>
+    {% endif %}
+  </section>
+
+  <section class="section-mt">
+    <h3>📅 Historial de Partidos</h3>
+    {% if partidos %}
+      <ul class="lista-ranking">
+        {% for partido in partidos %}
+          <li><strong>{{ partido.torneo.nombre }}</strong> — {{ partido.fecha }} {{ partido.hora }}<br>Marcador: {{ partido.marcador }}<br>Cancha: {{ partido.cancha.nombre }}<br>Estado: {{ partido.estado }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Aún no has jugado partidos registrados.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

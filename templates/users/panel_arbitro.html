@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Panel del Árbitro{% endblock %}
+
+{% block content %}
+<div class="panel-admin">
+  <header class="barra-panel">
+    <nav>
+      <span>👋 Bienvenido, {{ user.first_name }}</span>
+      <form method="POST" action="{% url 'users:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-rojo">🔓 Cerrar sesión</button>
+      </form>
+    </nav>
+  </header>
+
+  <h2>🧑‍⚖️ Panel del Árbitro</h2>
+  <p class="subtitulo">Cada decisión que tomas impacta el juego. Este panel te conecta con tus torneos, resultados y estado de canchas.</p>
+
+  <section class="section-mt">
+    <h3>📅 Torneos asignados</h3>
+    {% if torneos %}
+      <ul class="lista-ranking">
+        {% for torneo in torneos %}
+          <li><strong>{{ torneo.nombre }}</strong> — {{ torneo.fecha_inicio }} a {{ torneo.fecha_fin }}<br>Categoría: {{ torneo.categoria }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No tienes torneos asignados actualmente.</p>
+    {% endif %}
+  </section>
+
+  <section class="section-mt">
+    <h3>📝 Registrar resultados</h3>
+    <p>Accede al formulario para cargar resultados de partidos que has arbitrado.</p>
+    <a href="{% url 'core:admin_create_match' %}" class="btn btn-verde">Registrar Partido</a>
+  </section>
+
+  <section class="section-mt">
+    <h3>🏟️ Estado de canchas</h3>
+    {% if canchas %}
+      <ul class="lista-ranking">
+        {% for cancha in canchas %}
+          <li><strong>{{ cancha.nombre }}</strong> — {{ cancha.estado }}<br>Tipo: {{ cancha.tipo }} | Ubicación: {{ cancha.ubicacion }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No hay canchas registradas actualmente.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
