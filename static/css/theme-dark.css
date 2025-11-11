@@ -1,0 +1,26 @@
+:root {
+    /* COLORES BASE */
+    --color-bg-primary: #12121e;        /* Fondo oscuro profundo */
+    --color-bg-dark-header: #0d0d18;    /* Fondo aún más oscuro para header/footer */
+    --color-text-primary: #e0e0ff;      /* Blanco azulado para texto principal */
+    --color-text-secondary: #a0a0c0;    /* Gris claro para subtítulos/info */
+    --color-text-inverted: #12121e;     /* Texto sobre botón neón */
+
+    /* COLORES DE ACENTO (NEON CYAN) */
+    --color-accent-neon: #00ffff;
+    --color-accent-neon-glow: rgba(0, 255, 255, 0.4);
+    --color-accent-hover: #00dcdc;
+
+    /* COMPONENTES GLASSMORPHISM */
+    --glass-blur: 10px;
+    --color-bg-card: rgba(30, 30, 60, 0.6); /* Fondo de tarjeta semi-transparente */
+    --border-card: 1px solid rgba(0, 255, 255, 0.2); /* Borde cian sutil */
+    
+    /* SOMBRAS Y EFECTOS */
+    --shadow-card-primary: 0 4px 15px rgba(0, 0, 0, 0.5); /* Sombra normal */
+    --shadow-card-hover: 0 6px 20px var(--color-accent-neon-glow); /* Sombra neón al pasar el ratón */
+    
+    /* ESTADOS DE CANCHA */
+    --estado-disponible-color: #38c172; /* Verde */
+    --estado-reservada-color: #e3342f; /* Rojo */
+}

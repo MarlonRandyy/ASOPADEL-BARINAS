@@ -12,7 +12,7 @@
 </form>
 
 <!-- ➕ Crear nuevo -->
-<a href="{% url 'core:admin_create_arbitro' %}" class="btn">➕ Crear árbitro</a>
+<a href="{% url 'core:admin_create_referee' %}" class="btn">➕ Crear árbitro</a>
 
 <!-- 📋 Tabla de árbitros -->
 <table class="tabla-arbitros">
@@ -21,6 +21,7 @@
       <th>Cédula</th>
       <th>Nombre completo</th>
       <th>Email</th>
+      <th>Acciones</th>
     </tr>
   </thead>
   <tbody>
@@ -29,9 +30,16 @@
       <td>{{ arbitro.cedula }}</td>
       <td>{{ arbitro.first_name }} {{ arbitro.last_name }}</td>
       <td>{{ arbitro.email }}</td>
+      <td>
+        <a href="{% url 'core:admin_edit_referee' arbitro.id %}" class="btn-editar">✏️ Editar</a>
+        <form action="{% url 'core:admin_delete_referee' arbitro.id %}" method="post" style="display:inline;" onsubmit="return confirm('¿Eliminar este árbitro?');">
+          {% csrf_token %}
+          <button type="submit" class="btn-eliminar">🗑️</button>
+        </form>
+      </td>
     </tr>
     {% empty %}
-    <tr><td colspan="3">No hay árbitros registrados aún.</td></tr>
+    <tr><td colspan="4">No hay árbitros registrados aún.</td></tr>
     {% endfor %}
   </tbody>
 </table>

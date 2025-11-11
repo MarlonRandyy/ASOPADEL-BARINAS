@@ -1,83 +1,304 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Panel del Administrador{% endblock %}
 
 {% block content %}
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'navy-dark': '#0A1C36',
+          'sky-padel': '#00BFFF',
+          'gray-light': '#F8F9FA',
+          'accent-green': '#10B981',
+          'accent-red': '#EF4444',
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+
+  .admin-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  @media (max-width: 1024px) {
+    .admin-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      width: 100%;
+      position: relative;
+      padding-bottom: 0.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+.btn-rojo {
+  background-color: #EF4444; /* rojo visible */
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* sombra para contraste */
+  transition: background-color 0.2s ease;
+}
+
+.btn-rojo:hover {
+  background-color: #DC2626;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.btn-verde {
+  background-color: #10B981;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background-color 0.2s ease;
+}
+
+.btn-verde:hover {
+  background-color: #059669;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-rojo {
+    box-shadow: 0 2px 4px rgba(255,255,255,0.1);
+  }
+  .btn-verde {
+    box-shadow: 0 2px 4px rgba(255,255,255,0.1);
+  }
+}
+
+</style>
+
 <div class="admin-layout">
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="logo">ASO PADEL</div>
-    <nav>
-      <a href="{% url 'core:admin_dashboard' %}">📊 Dashboard</a>
-      <a href="{% url 'core:admin_noticias_list' %}">📰 Noticias</a>
-      <a href="{% url 'core:admin_canchas_list' %}">🏟️ Canchas</a>
-      <a href="{% url 'core:admin_torneos_list' %}">🏆 Torneos</a>
-      <a href="{% url 'core:admin_player_list' %}">🎾 Jugadores</a>
-      <a href="{% url 'core:admin_arbitros_list' %}">👨‍⚖️ Árbitros</a>
-    </nav>
-    <div class="admin-user">
-      <span>👋 Bienvenido, {{ user.first_name }}</span>
-      <form method="POST" action="{% url 'users:logout' %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-rojo">🔓 Cerrar sesión</button>
-      </form>
+  <aside class="sidebar bg-navy-dark text-white p-6 flex flex-col justify-between">
+    <div>
+      <div class="text-3xl font-extrabold mb-6 tracking-wide">ASO PADÉL</div>
+
+      <!-- Usuario y Logout al inicio -->
+      <div class="admin-user mb-6">
+        <span class="block text-sm mb-3">👋 Bienvenido, {{ user.first_name }}</span>
+        <form method="POST" action="{% url 'users:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn-rojo w-full text-center">
+            🔓 Cerrar sesión
+          </button>
+        </form>
+      </div>
+
+      <!-- Navegación -->
+      <nav class="space-y-3">
+        <a href="{% url 'core:admin_noticias_list' %}" class="flex items-center p-3 rounded-xl hover:bg-gray-700 transition duration-200">
+          <span class="mr-3 text-xl">📰</span> Noticias
+        </a>
+        <a href="{% url 'core:admin_torneos_list' %}" class="flex items-center p-3 rounded-xl hover:bg-gray-700 transition duration-200">
+          <span class="mr-3 text-xl">🏆</span> Torneos
+        </a>
+        <a href="{% url 'core:admin_player_list' %}" class="flex items-center p-3 rounded-xl hover:bg-gray-700 transition duration-200">
+          <span class="mr-3 text-xl">🎾</span> Jugadores
+        </a>
+        <a href="{% url 'core:admin_canchas_list' %}" class="flex items-center p-3 rounded-xl hover:bg-gray-700 transition duration-200">
+          <span class="mr-3 text-xl">🏟️</span> Canchas
+        </a>
+        <a href="{% url 'core:admin_referee_list' %}" class="flex items-center p-3 rounded-xl hover:bg-gray-700 transition duration-200">
+          <span class="mr-3 text-xl">👨‍⚖️</span> Árbitros
+        </a>
+      </nav>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <main class="panel-admin">
-    <h2>🛠️ Panel del Administrador</h2>
-    <p class="subtitulo">Tu visión define el juego. Cada ajuste es una decisión narrativa.</p>
+  <main class="panel-admin bg-gray-light">
+    <!-- Hero Dinámico -->
+      <header class="hero-container relative w-full h-[400px] overflow-hidden mb-0">
+        <video id="heroVideo" autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover z-0">
+          <source src="{% static 'videos/1.mp4' %}" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent z-10"></div>
+        <div class="relative z-20 flex flex-col items-center justify-center h-full text-center text-white px-6">
+          <h1 class="text-4xl lg:text-5xl font-extrabold mb-2">Dashboard de Administración</h1>
+          <p class="text-lg text-gray-200">Gestiona el contenido, usuarios y competencias de ASO PADÉL.</p>
+        </div>
+      </header>
 
-    <!-- Métricas -->
-    <section class="metricas-grid section-mt">
-      <div class="card-metrica">🎾<span>{{ total_jugadores }}</span><p>Jugadores</p></div>
-      <div class="card-metrica">👨‍⚖️<span>{{ total_arbitros }}</span><p>Árbitros</p></div>
-      <div class="card-metrica">🏟️<span>{{ total_canchas }}</span><p>Canchas</p></div>
-      <div class="card-metrica">🏆<span>{{ total_torneos }}</span><p>Torneos</p></div>
+      <!-- Botón Crear Partido -->
+    <div class="mt-10 mb-6 text-right px-8 lg:px-10">
+      <a href="{% url 'core:admin_create_match' %}" class="btn-verde inline-block">
+        ➕ Crear Partido
+      </a>
+    </div>
+
+    <!-- Métricas Clave -->
+    <section class="px-8 lg:px-10 mb-10">
+      <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">Métricas Rápidas</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-sky-padel">
+          <p class="text-4xl font-extrabold text-navy-dark">{{ total_jugadores }}</p>
+          <p class="text-sm text-gray-500 mt-1">🎾 Jugadores</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-accent-green">
+          <p class="text-4xl font-extrabold text-navy-dark">{{ total_arbitros }}</p>
+          <p class="text-sm text-gray-500 mt-1">👨‍⚖️ Árbitros</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-yellow-500">
+          <p class="text-4xl font-extrabold text-navy-dark">{{ total_canchas }}</p>
+          <p class="text-sm text-gray-500 mt-1">🏟️ Canchas</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-accent-red">
+          <p class="text-4xl font-extrabold text-navy-dark">{{ total_torneos }}</p>
+          <p class="text-sm text-gray-500 mt-1">🏆 Torneos Activos</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Hero -->
-    <section class="section-mt">
-      <h3>🎨 Hero del Home</h3>
-      <p>Edita el mensaje principal que aparece en la página de inicio.</p>
-      <a href="{% url 'core:admin_edit_hero' %}" class="btn btn-azul">🖋️ Editar Hero</a>
+        <!-- Acciones Prioritarias -->
+    <section class="px-8 lg:px-10 mb-10">
+      <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">Acciones Prioritarias</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="{% url 'core:admin_create_noticia' %}" class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-sky-padel flex flex-col justify-between h-full">
+          <div>
+            <p class="text-2xl font-bold text-navy-dark">➕ Crear Noticia</p>
+            <p class="text-sm text-gray-500 mt-1">Publica comunicados o eventos.</p>
+          </div>
+          <span class="mt-4 text-sky-padel group-hover:underline font-semibold text-right">Ir ahora &rarr;</span>
+        </a>
+
+        <a href="{% url 'core:admin_create_tournament' %}" class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-accent-green flex flex-col justify-between h-full">
+          <div>
+            <p class="text-2xl font-bold text-navy-dark">🏆 Nuevo Torneo</p>
+            <p class="text-sm text-gray-500 mt-1">Configura una nueva competencia.</p>
+          </div>
+          <span class="mt-4 text-accent-green group-hover:underline font-semibold text-right">Ir ahora &rarr;</span>
+        </a>
+
+        <a href="{% url 'core:admin_create_court' %}" class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-navy-dark flex flex-col justify-between h-full">
+          <div>
+            <p class="text-2xl font-bold text-navy-dark">🏟️ Registrar Cancha</p>
+            <p class="text-sm text-gray-500 mt-1">Añade o actualiza una cancha.</p>
+          </div>
+          <span class="mt-4 text-navy-dark group-hover:underline font-semibold text-right">Ir ahora &rarr;</span>
+        </a>
+      </div>
     </section>
 
-    <!-- Noticias -->
-    <section class="section-mt">
-      <h3>📰 Noticias y comunicados</h3>
-      <p>Publica novedades, eventos o mensajes para la comunidad.</p>
-      <a href="{% url 'core:admin_noticias_list' %}" class="btn btn-azul">📚 Ver noticias</a>
-      <a href="{% url 'core:admin_create_noticia' %}" class="btn btn-verde">➕ Crear noticia</a>
+    <!-- Gestión Detallada -->
+    <section class="px-8 lg:px-10 mb-10">
+      <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">Gestión Detallada</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-sky-padel">
+          <h3 class="text-2xl font-semibold text-sky-padel mb-4 flex items-center">
+            <span class="text-3xl mr-3">🎾</span> GESTIÓN DE PADÉL
+          </h3>
+          <p class="text-gray-500 mb-4">Administra los torneos, jugadores y árbitros de la asociación.</p>
+          <div class="space-y-3">
+            <a href="{% url 'core:admin_torneos_list' %}" class="block bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition duration-150">
+              🏆 Torneos (<span class="font-bold">{{ total_torneos }}</span>)
+            </a>
+            <a href="{% url 'core:admin_player_list' %}" class="block bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition duration-150">
+              🎾 Jugadores (<span class="font-bold">{{ total_jugadores }}</span>)
+            </a>
+            <a href="{% url 'core:admin_referee_list' %}" class="block bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition duration-150">
+              👨‍⚖️ Árbitros (<span class="font-bold">{{ total_arbitros }}</span>)
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-navy-dark">
+          <h3 class="text-2xl font-semibold text-navy-dark mb-4 flex items-center">
+            <span class="text-3xl mr-3">⚙️</span> AJUSTES & CONTENIDO
+          </h3>
+          <p class="text-gray-500 mb-4">Edita la información de la página principal y las canchas.</p>
+          <div class="space-y-3">
+            <a href="{% url 'core:admin_canchas_list' %}" class="block bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition duration-150">
+              🏟️ Canchas (<span class="font-bold">{{ total_canchas }}</span>)
+            </a>
+            <a href="{% url 'core:admin_noticias_list' %}" class="block bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition duration-150">
+              📰 Listar Noticias
+            </a>
+            <a href="{% url 'core:admin_edit_hero' %}" class="block bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition duration-150">
+              🖋️ Editar Hero del Home
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Árbitros -->
-    <section class="section-mt">
-      <h3>👨‍⚖️ Gestión de árbitros</h3>
-      <a href="{% url 'core:admin_arbitros_list' %}" class="btn btn-azul">Ver árbitros</a>
-      <a href="{% url 'core:admin_create_arbitro' %}" class="btn btn-verde">Crear árbitro</a>
+    <!-- Estado Operacional de Canchas -->
+    <section class="px-8 lg:px-10 mb-10">
+      <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">🟢 Estado Operacional de Canchas</h2>
+      <div class="bg-white p-6 rounded-xl shadow-lg">
+        <table class="w-full text-sm text-left text-gray-700">
+          <thead class="bg-gray-200 text-gray-800">
+            <tr>
+              <th>#</th>
+              <th>Cancha</th>
+              <th>Tipo</th>
+              <th>Ubicación</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cancha in canchas %}
+              <tr class="border-b">
+                <td>{{ forloop.counter }}</td>
+                <td>{{ cancha.nombre }}</td>
+                <td>{{ cancha.tipo }}</td>
+                <td>{{ cancha.ubicacion }}</td>
+                <td>{{ cancha.estado }}</td>
+                <td>
+                  <a href="{% url 'core:calendario_cancha' cancha.id %}" class="text-blue-600 hover:underline">Ver Calendario</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- Torneos -->
-    <section class="section-mt">
-      <h3>🏆 Gestión de torneos</h3>
-      <a href="{% url 'core:admin_torneos_list' %}" class="btn btn-azul">Ver torneos</a>
-      <a href="{% url 'core:admin_create_tournament' %}" class="btn btn-verde">Crear torneo</a>
-    </section>
-
-    <!-- Canchas -->
-    <section class="section-mt">
-      <h3>🏟️ Gestión de canchas</h3>
-      <a href="{% url 'core:admin_canchas_list' %}" class="btn btn-azul">Ver canchas</a>
-      <a href="{% url 'core:admin_create_court' %}" class="btn btn-verde">Registrar cancha</a>
-    </section>
-
-    <!-- Jugadores -->
-    <section class="section-mt">
-      <h3>🎾 Gestión de jugadores</h3>
-      <a href="{% url 'core:admin_player_list' %}" class="btn btn-azul">Ver jugadores</a>
-      <a href="{% url 'core:admin_create_player' %}" class="btn btn-verde">Crear jugador</a>
-    </section>
+    <!-- Footer -->
+    <div class="mt-12 text-center text-gray-400 text-sm px-8 lg:px-10">
+      <p>&copy; 2025 ASO PADÉL. Panel de Administración. Versión 1.0</p>
+    </div>
   </main>
 </div>
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const videos = [
+      "{% static 'videos/1.mp4' %}",
+      "{% static 'videos/2.mp4' %}",
+      "{% static 'videos/3.mp4' %}"
+    ];
+
+    let current = 0;
+    const video = document.getElementById('heroVideo');
+
+    function playNextVideo() {
+      current = (current + 1) % videos.length;
+      video.loop = false;
+      video.src = videos[current];
+      video.load();
+      video.play().catch(err => console.warn("Error al reproducir video", err));
+    }
+
+    video.addEventListener('ended', playNextVideo);
+    video.play().catch(err => console.warn("Autoplay bloqueado", err));
+  });
+</script>
+{% endblock %}
+
 {% endblock %}

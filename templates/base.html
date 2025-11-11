@@ -7,41 +7,124 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}ASOPADAL BARINAS{% endblock %}</title>
 
-    <!-- Estilos globales -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
+    
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" id="theme-style" href="{% static 'css/theme-dark.css' %}"> 
+
+    {% block extra_css %}{% endblock %} 
 </head>
 <body>
     <header class="barra-superior">
         <div class="container-header">
             <h1>ASOPADAL BARINAS</h1>
-            <nav>
-                <a href="{% url 'core:home' %}">🏠 Inicio</a>
+            <nav class="main-nav">
+                <a href="{% url 'core:home' %}" class="nav-link">🏠 Inicio</a>
                 {% if user.is_authenticated %}
-                    <a href="{% url 'core:dashboard_by_role' %}">📋 Panel</a>
+                    <a href="{% url 'core:dashboard_by_role' %}" class="nav-link">📋 Panel</a>
                 {% else %}
-                    <a href="{% url 'users:login' %}">🔐 Iniciar sesión</a>
+                    <a href="{% url 'users:login' %}" class="nav-link nav-login-btn">🔐 Iniciar sesión</a>
                 {% endif %}
+                
+                <button id="theme-toggle" class="nav-link" aria-label="Cambiar tema">
+                    ☀️
+                </button>
             </nav>
         </div>
     </header>
 
     {% if messages %}
-    <div class="mensajes">
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-        {% endfor %}
-    </div>
     {% endif %}
 
     <main class="main-content">
-        {% block content %}{% endblock %}
+        <div class="main-container">
+            {% block content %}{% endblock %}
+        </div>
     </main>
 
     <footer class="footer">
-        <p>&copy; 2025 ASOPADAL BARINAS</p>
+        <p>&copy; 2025 ASOPADAL BARINAS. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeStyle = document.getElementById('theme-style');
+            
+            // Rutas estáticas garantizadas por Django
+            const darkModeStylePath = "{% static 'css/theme-dark.css' %}"; 
+            const lightModeStylePath = "{% static 'css/theme-light.css' %}";
+            
+            function applyTheme(isDark) {
+                if (isDark) {
+                    themeStyle.href = darkModeStylePath;
+                    if (themeToggle) themeToggle.innerHTML = "🌙";
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeStyle.href = lightModeStylePath;
+                    if (themeToggle) themeToggle.innerHTML = "☀️";
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+
+            // Cargar preferencia al inicio
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme) {
+                applyTheme(savedTheme === 'dark');
+            } else {
+                applyTheme(prefersDark); 
+            }
+
+            // Listener para el botón
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = localStorage.getItem('theme');
+                    const newThemeIsDark = currentTheme === 'light';
+                    applyTheme(newThemeIsDark);
+                });
+            }
+            
+            // LÓGICA DE CARRUSEL (para grid-noticias)
+            const carrusel = document.querySelector(".grid-noticias");
+            if (!carrusel) return;
+
+            // Duplicar contenido para efecto infinito
+            carrusel.innerHTML += carrusel.innerHTML;
+
+            // Aseguramos estilos de carrusel (necesario para IE/Safari si no usamos CSS)
+            carrusel.style.display = "flex";
+            carrusel.style.whiteSpace = "nowrap";
+            carrusel.parentElement.style.overflow = "hidden"; 
+
+            const velocidad = 0.5;
+
+            function autoScroll() {
+                carrusel.scrollLeft += velocidad;
+
+                if (carrusel.scrollLeft >= carrusel.scrollWidth / 2) {
+                    carrusel.scrollLeft = 0;
+                }
+                // Si la ventana no está activa, pausamos
+                if(document.visibilityState === 'visible') {
+                    requestAnimationFrame(autoScroll);
+                }
+            }
+
+            // Iniciar scroll cuando la pestaña sea visible
+            if (document.visibilityState === 'visible') {
+                 autoScroll();
+            } else {
+                 document.addEventListener('visibilitychange', () => {
+                     if (document.visibilityState === 'visible') {
+                         autoScroll();
+                     }
+                 });
+            }
+        });
+    </script>
 </body>
 </html>

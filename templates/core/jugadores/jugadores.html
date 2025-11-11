@@ -11,6 +11,9 @@
   <button type="submit">🔍 Buscar</button>
 </form>
 
+<!-- ➕ Crear nuevo jugador -->
+<a href="{% url 'core:admin_create_player' %}" class="btn">➕ Crear jugador</a>
+
 <!-- 📋 Tabla de jugadores -->
 <table class="tabla-jugadores">
   <thead>
@@ -20,6 +23,7 @@
       <th>Teléfono</th>
       <th>Categoría</th>
       <th>Ranking</th>
+      <th>Acciones</th>
     </tr>
   </thead>
   <tbody>
@@ -30,9 +34,16 @@
       <td>{{ jugador.telefono }}</td>
       <td>{{ jugador.categoria_jugador }}</td>
       <td>{{ jugador.ranking }}</td>
+      <td>
+        <a href="{% url 'core:admin_edit_player' jugador.id %}" class="btn-editar">✏️ Editar</a>
+        <form action="{% url 'core:admin_delete_player' jugador.id %}" method="post" style="display:inline;" onsubmit="return confirm('¿Eliminar este jugador?');">
+          {% csrf_token %}
+          <button type="submit" class="btn-eliminar">🗑️</button>
+        </form>
+      </td>
     </tr>
     {% empty %}
-    <tr><td colspan="5">No hay jugadores registrados aún.</td></tr>
+    <tr><td colspan="6">No hay jugadores registrados aún.</td></tr>
     {% endfor %}
   </tbody>
 </table>

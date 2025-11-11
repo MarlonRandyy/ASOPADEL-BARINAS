@@ -1,0 +1,418 @@
+/* ======================================= */
+/* 1. LAYOUT GENERAL Y TIPOGRAFÍA */
+/* ======================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-text-primary); /* Aplicar color de texto del tema */
+}
+
+body {
+    background-color: var(--color-bg-primary); /* Aplicar color de fondo del tema */
+    transition: background-color 0.3s ease; /* Transición suave al cambiar de tema */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedores de Contenido */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px 0 50px 0; /* Espaciado interno */
+}
+
+/* Estilos de Títulos */
+h1 { font-size: 2.5rem; font-weight: 800; }
+h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+p { font-size: 1rem; line-height: 1.6; color: var(--color-text-secondary); }
+
+.section-mt {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ======================================= */
+/* 2. ESTILOS DE COMPONENTES BASE (GLASSMORPHISM) */
+/* ======================================= */
+
+/* --- Estilo Base Glassmorphism (Tarjetas) --- */
+.glass-card {
+    background-color: var(--color-bg-card); /* Definido en los temas */
+    backdrop-filter: blur(var(--glass-blur)); /* Definido en los temas */
+    border: var(--border-card); /* Definido en los temas */
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-card-primary); /* Definido en los temas */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover); /* Definido en los temas */
+}
+
+/* --- Botones de Acción --- */
+.btn, .btn-neon, .btn-secondary, .btn-reservar {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-align: center;
+    margin-top: 10px; /* Separación de otros elementos */
+    font-size: 1rem;
+}
+
+/* Botones principales (Neon / Alto Contraste) */
+.btn-neon, .btn-reservar {
+    background-color: var(--color-accent-neon);
+    color: var(--color-text-inverted, #12121e); /* color de texto invertido */
+    box-shadow: 0 0 10px var(--color-accent-neon-glow);
+    border: none;
+}
+
+.btn-neon:hover, .btn-reservar:hover {
+    background-color: var(--color-accent-hover);
+    box-shadow: 0 0 20px var(--color-accent-neon-glow);
+}
+
+/* Botones secundarios (Outline / Bajo Contraste) */
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--color-accent-neon);
+    color: var(--color-accent-neon);
+    font-size: 0.9rem;
+    padding: 8px 18px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-accent-neon);
+    color: var(--color-text-inverted, #12121e);
+}
+
+/* ======================================= */
+/* 3. HEADER Y FOOTER */
+/* ======================================= */
+
+.barra-superior {
+    padding: 15px 0;
+    border-bottom: var(--border-card);
+    background-color: var(--color-bg-dark-header); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.barra-superior h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-accent-neon);
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s;
+    color: var(--color-text-primary); /* Para que cambie con el tema */
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.footer {
+    padding: 20px 0;
+    text-align: center;
+    border-top: var(--border-card);
+    background-color: var(--color-bg-dark-header);
+    color: var(--color-text-secondary);
+    margin-top: auto;
+}
+
+/* --- ESTILOS DE PANTALLA DE INICIO (SPLASH) --- */
+#intro-screensaver {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: #0d0d18;
+    cursor: pointer;
+    transition: opacity 1s ease;
+    opacity: 1;
+}
+
+#intro-screensaver.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.video-splash {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+}
+
+.branding-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.branding-overlay h1 {
+    font-size: 5rem;
+    color: var(--color-accent-neon);
+    text-shadow: 0 0 10px var(--color-accent-neon-glow);
+}
+
+.branding-overlay p {
+    font-size: 1.5rem;
+    color: white;
+    margin-top: 10px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* --- ESTILO ESPECÍFICO PARA EL HOME --- */
+.hero-home {
+    height: 400px; 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    border-radius: 16px; 
+    overflow: hidden; 
+    position: relative;
+    box-shadow: var(--shadow-card-primary);
+}
+
+.hero-home::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-overlay {
+    z-index: 10;
+    text-align: center;
+    padding: 40px 60px;
+    
+    /* Usamos las variables del tema */
+    background-color: var(--color-bg-card); 
+    backdrop-filter: blur(var(--glass-blur)); 
+    border: var(--border-card); 
+    border-radius: 16px;
+    box-shadow: var(--shadow-card-primary); 
+}
+
+.hero-overlay h2 {
+    font-size: 3rem;
+    color: var(--color-accent-neon); 
+    text-shadow: 0 0 5px var(--color-accent-neon-glow);
+}
+
+.hero-overlay p {
+    font-size: 1.2rem;
+    color: var(--color-text-primary);
+    margin-top: 5px;
+}
+
+/* ======================================= */
+/* 4. DISTRIBUCIÓN GRID (CRUCIAL PARA EL LAYOUT) */
+/* ======================================= */
+
+.grid-torneos, .grid-canchas {
+    display: grid;
+    /* Crear columnas de 300px o menos si no caben 3 */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Estilo para las tarjetas de Torneo y Cancha */
+.card-torneo, .card-cancha {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Indicador de Estado de Cancha (LED) */
+.estado-cancha-led {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* Modificadores de estado */
+.card-cancha.disponible .estado-cancha-led {
+    background-color: var(--estado-disponible-color);
+    box-shadow: 0 0 5px var(--estado-disponible-color);
+}
+.card-cancha.reservada .estado-cancha-led {
+    background-color: var(--estado-reservada-color);
+    box-shadow: 0 0 5px var(--estado-reservada-color);
+}
+.card-cancha.mantenimiento .estado-cancha-led {
+    background-color: orange;
+    box-shadow: 0 0 5px orange;
+}
+
+
+/* --- SECCIÓN RANKING --- */
+.lista-ranking {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-ranking li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-card);
+    display: flex;
+    justify-content: space-between;
+}
+
+.lista-ranking li:last-child {
+    border-bottom: none;
+}
+
+
+/* --- SECCIÓN NOTICIAS (Carrusel Horizontal) --- */
+.seccion-noticias {
+    width: 100%; 
+    padding: 30px 0;
+    margin-bottom: 0 !important; /* Quitar margen inferior si está al final */
+}
+
+.grid-noticias {
+    /* Configuraciones para el carrusel (la lógica de scroll está en JS) */
+    display: flex;
+    gap: 20px;
+    /* Ocultar el scrollbar nativo */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+    overflow-x: scroll; /* Asegura que el scroll horizontal funcione */
+    padding: 20px 0;
+}
+
+.grid-noticias::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.noticia-cuadro {
+    flex: 0 0 320px; /* Ancho fijo para cada tarjeta en el carrusel */
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.noticia-cuadro img {
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* ======================================= */
+/* 5. RESPONSIVIDAD */
+/* ======================================= */
+@media (max-width: 992px) {
+    .container-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .barra-superior h1 {
+        margin-bottom: 5px;
+    }
+    .hero-overlay h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-nav {
+        gap: 10px;
+    }
+    .grid-torneos, .grid-canchas {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+    .hero-overlay {
+        padding: 30px 40px;
+    }
+    .hero-overlay h2 {
+        font-size: 1.8rem;
+    }
+    .branding-overlay h1 {
+        font-size: 3rem;
+    }
+}

@@ -1,82 +1,76 @@
-// Animación de entrada para el hero
 document.addEventListener("DOMContentLoaded", () => {
-  const hero = document.querySelector(".hero-home");
-  if (hero) {
-    hero.style.opacity = 0;
-    setTimeout(() => {
-      hero.style.opacity = 1;
-    }, 300);
-  }
-});
+    // ===========================================
+    // 1. LÓGICA DE MODO OSCURO / CLARO
+    // ===========================================
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeStyle = document.getElementById('theme-style');
+    const darkModeStylePath = "{% static 'css/theme-dark.css' %}";
+    const lightModeStylePath = "{% static 'css/theme-light.css' %}";
 
-// Scroll suave a secciones con data-target
-document.querySelectorAll(".btn-scroll").forEach(btn => {
-  btn.addEventListener("click", e => {
-    e.preventDefault();
-    const targetSelector = btn.dataset.target;
-    const target = document.querySelector(targetSelector);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Función para aplicar el tema
+    function applyTheme(isDark) {
+        if (isDark) {
+            themeStyle.href = darkModeStylePath;
+            themeToggle.innerHTML = "🌙"; // Icono de Luna
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeStyle.href = lightModeStylePath;
+            themeToggle.innerHTML = "☀️"; // Icono de Sol
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('theme', 'light');
+        }
     }
-  });
-});
 
-
-document.addEventListener('DOMContentLoaded', () => {
+    // Cargar preferencia al inicio
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     
-    // --- Contador Animado para Métricas (Dashboard Admin) ---
-    const metricCounters = document.querySelectorAll('.metric-value');
+    // Si no hay tema guardado, usa la preferencia del sistema; si no, usa oscuro por defecto
+    if (savedTheme) {
+        applyTheme(savedTheme === 'dark');
+    } else {
+        applyTheme(prefersDark);
+    }
 
-    const animateCounter = (el) => {
-        const target = parseInt(el.getAttribute('data-target'));
-        let current = 0;
-        const duration = 1000; // 1 segundo
-        const step = Math.ceil(target / (duration / 10));
-
-        const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-                clearInterval(timer);
-                el.textContent = target.toLocaleString(); // Asegura el valor final y formato
-            } else {
-                el.textContent = current.toLocaleString();
-            }
-        }, 10);
-    };
-
-    // Usar Intersection Observer para que la animación inicie al ser visible
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.5 // Inicia cuando el 50% del elemento es visible
-    };
-
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // El elemento está visible, iniciar animación
-                animateCounter(entry.target);
-                // Dejar de observar para que no se repita
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    metricCounters.forEach(counter => {
-        counterObserver.observe(counter);
+    // Listener para el botón
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = localStorage.getItem('theme');
+        const newThemeIsDark = currentTheme === 'light';
+        applyTheme(newThemeIsDark);
     });
 
-    // --- Efecto Hover con JavaScript (Opcional, CSS ya hace mucho) ---
-    const cards = document.querySelectorAll('.card');
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-3px)';
-            card.style.boxShadow = 'var(--shadow-hover)';
-        });
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(0)';
-            card.style.boxShadow = 'var(--shadow-base)';
-        });
-    });
 
+    // ===========================================
+    // 2. LÓGICA DE CARRUSEL INFINITO DE NOTICIAS
+    // (TU CÓDIGO ANTERIOR MÁS ROBUSTO)
+    // ===========================================
+    const carrusel = document.querySelector(".grid-noticias");
+    if (!carrusel) return;
+
+    // Duplicar contenido para efecto infinito
+    carrusel.innerHTML += carrusel.innerHTML;
+
+    // Estilo necesario (Aseguramos que no interfiera con CSS)
+    carrusel.style.display = "flex";
+    carrusel.style.whiteSpace = "nowrap";
+    carrusel.style.overflowX = "hidden"; // Asegura que solo se vea un carrusel
+    carrusel.parentElement.style.overflow = "hidden"; // Importante para el contenedor
+
+    let scrollAmount = 0;
+    const velocidad = 0.5; // Velocidad ajustada para suavidad
+
+    function autoScroll() {
+        // Lógica de scroll
+        carrusel.scrollLeft += velocidad;
+
+        // Reinicia cuando llega a la mitad del contenido duplicado
+        if (carrusel.scrollLeft >= carrusel.scrollWidth / 2) {
+            carrusel.scrollLeft = 0;
+        }
+
+        requestAnimationFrame(autoScroll);
+    }
+
+    autoScroll();
 });

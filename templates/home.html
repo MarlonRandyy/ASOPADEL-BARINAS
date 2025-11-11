@@ -1,141 +1,299 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Inicio - ASOPADAL BARINAS{% endblock %}
 
 {% block content %}
+
+<div id="intro-screensaver" class="cursor-pointer">
+    
+    <video id="videoSplash" autoplay muted playsinline loop class="video-splash">
+        <source src="{% static 'videos/1.mp4' %}" type="video/mp4">
+        Tu navegador no soporta la etiqueta de video.
+    </video>
+    
+    <div class="branding-container">
+        <div class="branding-overlay">
+            <h1>ASOPADEL</h1> 
+            <p class="animate-pulse">Click para acceder a la pista</p>
+        </div>
+    </div>
+    
+</div>
+
 <div class="container">
 
-  {% if hero_activo %}
-  <!-- Hero a pantalla completa con imagen de fondo -->
-  <section class="hero-home" style="background-image: url('{{ hero_activo.imagen.url }}');">
-    <div class="hero-overlay">
-      <h2>{{ hero_activo.titulo }}</h2>
-      <p>{{ hero_activo.subtitulo }}</p>
-    </div>
-  </section>
-  {% endif %}
-
-  <h2 class="text-center section-mt"> Bienvenido a ASOPADAL BARINAS</h2>
-  <p class="subtitulo text-center">Tu comunidad de pádel en Barinas</p>
-
-  <!-- Panel de acceso -->
-  <section class="paneles section-mt">
-    <h3>🔐 Accede a tu panel</h3>
-    {% if user.is_authenticated %}
-      <p>Tu sesión está activa. Accede a tu panel personalizado.</p>
-      <div class="btn-group">
-        <a href="{% url 'core:dashboard_by_role' %}" class="btn">📋 Ir a mi panel</a>
-        <form method="POST" action="{% url 'users:logout' %}">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-danger mt-2">🔓 Cerrar sesión</button>
-        </form>
-      </div>
-    {% else %}
-      <p>Inicia sesión para acceder a tu panel personalizado.</p>
-      <a href="{% url 'users:login' %}" class="btn">🔐 Iniciar sesión</a>
-    {% endif %}
-  </section>
-
-  <!-- Torneos -->
-  <section class="torneos section-mt">
-    <h3>📅 Torneos recientes</h3>
-    {% if torneos %}
-      <div class="grid-torneos">
-        {% for torneo in torneos %}
-          <div class="card-torneo">
-            <h4>🎯 {{ torneo.nombre }}</h4>
-            <p><strong>Fecha:</strong> {{ torneo.fecha_inicio }} - {{ torneo.fecha_fin }}</p>
-            <p><strong>Ubicación:</strong> {{ torneo.ubicacion }}</p>
-            <a href="{% url 'core:public_torneos_list' %}" class="btn mt-2">🔍 Ver más</a>
-          </div>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p>No hay torneos registrados aún.</p>
-    {% endif %}
-  </section>
-
-  <!-- Ranking -->
-  <section class="ranking section-mt">
-    <h3>🏆 Top 10 del Ranking</h3>
-    {% if ranking %}
-      <ul class="lista-ranking">
-        {% for jugador in ranking %}
-          <li><strong>{{ jugador.nombre }}</strong> — {{ jugador.puntos }} pts</li>
-        {% endfor %}
-      </ul>
-      <a href="{% url 'core:public_ranking_list' %}" class="btn mt-2">📊 Ver Ranking Completo</a>
-    {% else %}
-      <p>No hay jugadores en el ranking aún.</p>
-    {% endif %}
-  </section>
-
-  <!-- Canchas -->
-  <section class="estado-canchas section-mt">
-    <h3>🏟️ Actualidad de las canchas</h3>
-    <div class="grid-canchas">
-      {% for cancha in canchas %}
-        <div class="card-cancha {{ cancha.estado }}">
-          <h4>{{ cancha.nombre }}</h4>
-          <p><strong>Ubicación:</strong> {{ cancha.ubicacion }}</p>
-          <p><strong>Tipo:</strong> {{ cancha.tipo }}</p>
-          <p><strong>Estado:</strong>
-            {% if cancha.estado == 'disponible' %}
-              ✅ Disponible
-            {% elif cancha.estado == 'reservada' %}
-              🔴 Ocupada
-            {% elif cancha.estado == 'mantenimiento' %}
-              ⚠️ En mantenimiento
-            {% else %}
-              ❓ Estado desconocido
-            {% endif %}
-          </p>
-
-          {% if user.is_authenticated %}
-            {% if user.es_jugador %}
-              {% if cancha.estado == 'disponible' %}
-                <form method="get" action="{% url 'core:player_reserve_court' %}">
-                  <input type="hidden" name="cancha_id" value="{{ cancha.id }}">
-                  <button type="submit" class="btn-reservar">🎾 Reservar esta cancha</button>
-                </form>
-              {% else %}
-                <p class="estado-info">⛔ Esta cancha no está disponible para reserva.</p>
-              {% endif %}
-            {% else %}
-              <p class="estado-info">👤 Solo los jugadores pueden reservar canchas.</p>
-            {% endif %}
-          {% else %}
-            <p class="estado-info">🔐 Inicia sesión como jugador para reservar.</p>
-          {% endif %}
+    {% if hero_activo %}
+    <section class="hero-home" style="background-image: url('{{ hero_activo.imagen.url }}');">
+        <div class="hero-overlay">
+            <h2>{{ hero_activo.titulo }}</h2>
+            <p>{{ hero_activo.subtitulo }}</p>
         </div>
-      {% empty %}
-        <p>No hay canchas disponibles o registradas en este momento.</p>
-      {% endfor %}
-    </div>
-    <a href="{% url 'core:public_canchas_list' %}" class="btn mt-3">🔍 Ver todas las canchas</a>
-  </section>
+    </section>
+    {% endif %}
+
+    <h2 class="text-center section-mt"> Bienvenido a ASOPADAL BARINAS</h2>
+    <p class="subtitulo text-center" style="color: var(--color-accent-neon);">Tu comunidad de pádel en Barinas</p>
+
+    <section class="paneles glass-card section-mt">
+        <h3>🔐 Accede a tu panel</h3>
+        {% if user.is_authenticated %}
+            <p>Tu sesión está activa. Accede a tu panel personalizado.</p>
+            <div class="btn-group">
+                <a href="{% url 'core:dashboard_by_role' %}" class="btn-neon">📋 Ir a mi panel</a>
+                <form method="POST" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-secondary mt-2">🔓 Cerrar sesión</button>
+                </form>
+            </div>
+        {% else %}
+            <p>Inicia sesión para acceder a tu panel personalizado.</p>
+            <a href="{% url 'users:login' %}" class="btn-neon">🔐 Iniciar sesión</a>
+        {% endif %}
+    </section>
+
+    <section class="torneos section-mt">
+        <h3>📅 Torneos recientes</h3>
+        {% if torneos %}
+            <div class="grid-torneos">
+                {% for torneo in torneos %}
+                    <div class="card-torneo glass-card">
+                        <h4 style="color: var(--color-accent-neon);">🎯 {{ torneo.nombre }}</h4>
+                        <p><strong>Fecha:</strong> {{ torneo.fecha_inicio }} - {{ torneo.fecha_fin }}</p>
+                        <p><strong>Ubicación:</strong> {{ torneo.ubicacion }}</p>
+                        <a href="{% url 'core:inscribirse_torneo' torneo.id %}" class="btn-secondary">Inscribirme</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No hay torneos registrados aún.</p>
+        {% endif %}
+    </section>
+
+    <section class="ranking section-mt">
+        <h3>🏆 Top 10 del Ranking</h3>
+        {% if ranking %}
+            <ul class="lista-ranking glass-card">
+                {% for jugador in ranking %}
+                    <li>
+                        <strong>{{ jugador.nombre }}</strong> 
+                        <span style="color: var(--color-accent-neon);">{{ jugador.puntos }} pts</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'core:public_ranking_list' %}" class="btn-secondary mt-2">📊 Ver Ranking Completo</a>
+        {% else %}
+            <p>No hay jugadores en el ranking aún.</p>
+        {% endif %}
+    </section>
+
+    <section class="estado-canchas section-mt">
+        <h3>🏟️ Actualidad de las canchas</h3>
+        <div class="grid-canchas">
+            {% for cancha in canchas %}
+                <div class="card-cancha glass-card {{ cancha.estado }}">
+                    <h4 style="color: var(--color-accent-neon);">{{ cancha.nombre }}</h4>
+                    <p><strong>Ubicación:</strong> {{ cancha.ubicacion }}</p>
+                    <p><strong>Tipo:</strong> {{ cancha.tipo }}</p>
+                    <p><strong>Estado:</strong>
+                        <span class="estado-cancha-led"></span>
+                        {% if cancha.estado == 'disponible' %}
+                            Disponible
+                        {% elif cancha.estado == 'reservada' %}
+                            Ocupada
+                        {% elif cancha.estado == 'mantenimiento' %}
+                            ⚠️ En mantenimiento
+                        {% else %}
+                            ❓ Estado desconocido
+                        {% endif %}
+                    </p>
+                    
+                    {% if user.is_authenticated and user.es_jugador and cancha.estado == 'disponible' %}
+                        <form method="get" action="{% url 'core:player_reserve_court' %}">
+                            <input type="hidden" name="cancha_id" value="{{ cancha.id }}">
+                            <button type="submit" class="btn-reservar">🎾 Reservar esta cancha</button>
+                        </form>
+                    {% elif user.is_authenticated and not user.es_jugador %}
+                        <p class="estado-info" style="color: var(--color-text-secondary);">👤 Solo los jugadores pueden reservar canchas.</p>
+                    {% else %}
+                        <p class="estado-info" style="color: var(--color-text-secondary);">🔐 Inicia sesión como jugador para reservar.</p>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p>No hay canchas disponibles o registradas en este momento.</p>
+            {% endfor %}
+        </div>
+        <a href="{% url 'core:public_canchas_list' %}" class="btn-secondary mt-3">🔍 Ver todas las canchas</a>
+    </section>
 
 </div>
 
-<!-- Noticias -->
-<section class="seccion-noticias section-mt">
-  <h3>📰 Noticias recientes</h3>
-  {% if noticias %}
-    <div class="grid-noticias">
-      {% for noticia in noticias %}
-        <div class="noticia-cuadro">
-          {% if noticia.imagen %}
-            <img src="{{ noticia.imagen.url }}" alt="Imagen de noticia">
-          {% endif %}
-          <div class="noticia-contenido">
-            <h4>{{ noticia.titulo }}</h4>
-            <p>{{ noticia.cuerpo|truncatewords:20 }}</p>
-            <p><em>Publicado el {{ noticia.fecha_publicacion }}</em></p>
-          </div>
-        </div>
-      {% endfor %}
+<section class="seccion-noticias section-mt" style="background-color: var(--color-bg-dark-header); padding: 30px 0;">
+    <div class="container">
+        <h3>📰 Noticias recientes</h3>
+        {% if noticias %}
+            <div class="grid-noticias">
+                {% for noticia in noticias %}
+                    <div class="noticia-cuadro glass-card">
+                        {% if noticia.imagen %}
+                            <img src="{{ noticia.imagen.url }}" alt="Imagen de noticia" style="width: 100%; height: auto; border-radius: 8px;">
+                        {% endif %}
+                        <div class="noticia-contenido" style="padding-top: 15px;">
+                            <h4 style="color: var(--color-accent-neon);">{{ noticia.titulo }}</h4>
+                            <p style="color: var(--color-text-secondary);">{{ noticia.cuerpo|truncatewords:20 }}</p>
+                            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--color-text-secondary);"><em>Publicado el {{ noticia.fecha_publicacion }}</em></p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No hay noticias publicadas aún.</p>
+        {% endif %}
     </div>
-  {% else %}
-    <p>No hay noticias publicadas aún.</p>
-  {% endif %}
 </section>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    const videos = [
+        "{% static 'videos/1.mp4' %}",
+        "{% static 'videos/2.mp4' %}",
+        "{% static 'videos/3.mp4' %}",
+        "{% static 'videos/4.mp4' %}",
+        "{% static 'videos/5.mp4' %}"
+    ];
+
+    let current = 0;
+    const video = document.getElementById('videoSplash');
+    const introScreen = document.getElementById('intro-screensaver');
+
+    // Función para reproducir el siguiente video en la secuencia
+    function playNextVideo() {
+        current = (current + 1) % videos.length; // Pasa al siguiente o vuelve al inicio
+        
+        // Desactivamos temporalmente el loop para forzar el evento 'ended'
+        video.loop = false; 
+        video.src = videos[current];
+        
+        // Forzamos la carga y reproducción
+        video.load(); 
+        video.play().catch(error => {
+            console.warn("Error al intentar reproducir video " + current, error);
+            // Si falla, intentamos pasar al siguiente
+            if (current < videos.length - 1) {
+                playNextVideo();
+            }
+        });
+    }
+
+    // 1. Lógica de Secuencia de Videos: Se llama cuando el video actual termina
+    video.addEventListener('ended', playNextVideo);
+
+    // Aseguramos que el loop esté activo al inicio (solo para el video 1)
+    video.loop = false; 
+
+    // 2. Lógica de Salida con Click
+    function exitScreensaver() {
+        video.pause(); 
+        introScreen.style.opacity = '0';
+        
+        setTimeout(() => {
+            introScreen.style.display = 'none';
+        }, 1000); 
+        
+        // Removemos el listener 'click'
+        introScreen.removeEventListener('click', exitScreensaver);
+        // Removemos el listener 'ended' para no seguir cambiando videos
+        video.removeEventListener('ended', playNextVideo);
+    }
+    
+    introScreen.addEventListener('click', exitScreensaver);
+
+    // Intentar iniciar la reproducción del primer video
+    video.play().catch(error => {
+        console.warn("Autoplay fue bloqueado. La secuencia comenzará después del primer click del usuario.", error);
+    });
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 4. Animación de pulsación para indicar el Click */
+    @keyframes pulse {
+        0%, 100% { opacity: 0.9; }
+        50% { opacity: 1; }
+    }
+    
+    .animate-pulse {
+        animation: pulse 2s infinite;
+        font-size: 1.25rem;
+        margin-top: 20px; /* Margen superior para separarlo del logo */
+    }
+
+    /* 1. Estilos para asegurar que el protector de pantalla cubra TODA la página */
+    #intro-screensaver {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw; /* Ancho completo del viewport */
+        height: 100vh; /* Alto completo del viewport */
+        z-index: 9999; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-bg-dark-header); /* Usa la variable del tema */
+        transition: opacity 1s ease-in-out; 
+    }
+
+    .video-splash {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 2. Contenedor del branding (para centrar) */
+    .branding-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none; 
+    }
+
+    /* 3. Estilo Glassmorphism para el branding (AJUSTADO) */
+    .branding-overlay {
+        padding: 60px 120px; /* Tamaño del cuadro */
+        border-radius: 12px;
+        color: white;
+        text-align: center;
+        
+        /* Glassmorphism fijo para el splash (asumimos fondo oscuro) */
+        background-color: rgba(0, 0, 0, 0.4); 
+        backdrop-filter: blur(8px); 
+        border: 1px solid rgba(255, 255, 255, 0.1); 
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    }
+
+    .branding-overlay h1 {
+        font-size: 3.8rem; /* Tamaño de fuente un poco más grande para ASOPADAL */
+        font-weight: 800;
+        margin-bottom: 0px; 
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); 
+        display: block; 
+        line-height: 1; 
+    }
+
+    .branding-overlay h1::after {
+        content: "BARINAS"; /* Añadimos "BARINAS" como pseudo-elemento */
+        display: block; /* Para que BARINAS esté en una nueva línea */
+        font-size: 1.8rem; /* Tamaño más pequeño para BARINAS */
+        font-weight: 600;
+        margin-top: 5px; /* Pequeño margen entre ASOPADAL y BARINAS */
+        line-height: 1; 
+    }
+</style>
 {% endblock %}

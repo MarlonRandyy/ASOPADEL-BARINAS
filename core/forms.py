@@ -1,5 +1,4 @@
 from django import forms
-# Importa Usuario porque Torneo, Partido y ReservaCancha referencian a Usuario
 from .models import Usuario, Torneo, Cancha, Partido, ReservaCancha, Hero, Noticia
 
 class TorneoForm(forms.ModelForm):
@@ -20,6 +19,28 @@ class TorneoForm(forms.ModelForm):
         self.fields['jugadores_inscritos'].queryset = Usuario.objects.filter(es_jugador=True)
 
 
+class ResultadoForm(forms.ModelForm):
+    class Meta:
+        model = Partido
+        fields = ['marcador', 'observaciones']
+        widgets = {
+            'marcador': forms.TextInput(attrs={
+                'placeholder': 'Ej. 6-4, 3-6, 7-5',
+                'class': 'form-control'
+            }),
+            'observaciones': forms.Textarea(attrs={
+                'rows': 3,
+                'placeholder': 'Observaciones del partido (opcional)',
+                'class': 'form-control'
+            }),
+        }
+
+    def clean_marcador(self):
+        marcador = self.cleaned_data.get('marcador')
+        if not marcador:
+            raise forms.ValidationError("Debes ingresar un marcador válido.")
+        return marcador
+
 class CanchaForm(forms.ModelForm):
     class Meta:
         model = Cancha
@@ -28,7 +49,7 @@ class CanchaForm(forms.ModelForm):
             'estado': forms.Select(attrs={'class': 'form-control'}),
             'tipo': forms.Select(attrs={'class': 'form-control'}),
         }
-
+ #partido form
 class PartidoForm(forms.ModelForm):
     class Meta:
         model = Partido
@@ -45,32 +66,26 @@ class PartidoForm(forms.ModelForm):
         self.fields['jugadores'].queryset = Usuario.objects.filter(es_jugador=True)
         self.fields['arbitro'].queryset = Usuario.objects.filter(es_arbitro=True)
 
-
+from django import forms
+from core.models import ReservaCancha
 class ReservaCanchaForm(forms.ModelForm):
     class Meta:
         model = ReservaCancha
-        fields = ['cancha', 'fecha', 'hora_inicio', 'hora_fin', 'jugador']
+        fields = ['cancha', 'fecha', 'hora_inicio', 'hora_fin']
         widgets = {
+            'cancha': forms.HiddenInput(),  # se muestra como oculto si viene desde URL
             'fecha': forms.DateInput(attrs={'type': 'date'}),
             'hora_inicio': forms.TimeInput(attrs={'type': 'time'}),
             'hora_fin': forms.TimeInput(attrs={'type': 'time'}),
         }
-
+        
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['jugador'].queryset = Usuario.objects.filter(es_jugador=True) # Solo jugadores pueden reservar
-        # Si quieres que el campo jugador se auto-rellene para el usuario logueado
-        # puedes hacer:
-        # if 'request' in self.initial and self.initial['request'].user.is_authenticated:
-        #     self.fields['jugador'].initial = self.initial['request'].user
-        #     self.fields['jugador'].widget = forms.HiddenInput() # Ocultarlo si es un jugador haciendo su propia reserva
-        
-        
+        self.fields['cancha'].queryset = Cancha.objects.filter(estado='disponible')
+       
 # core/forms.py  crear formularios de registro para árbitros y jugadores
-
 from django import forms
 from .models import Usuario
-
 class ArbitroForm(forms.ModelForm):
     password = forms.CharField(widget=forms.PasswordInput, label="Contraseña")
 
@@ -113,3 +128,4 @@ class NoticiaForm(forms.ModelForm):
     class Meta:
         model = Noticia
         fields = ['titulo', 'cuerpo', 'imagen']
+

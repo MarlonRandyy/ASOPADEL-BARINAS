@@ -63,3 +63,20 @@ def perfil_usuario(request):
         form = CustomUsuarioChangeForm(instance=usuario)
     
     return render(request, 'users/perfil.html', {'form': form, 'usuario': usuario}) # Asegúrate de tener este template
+
+import random
+
+def admin_dashboard(request):
+    videos = ['1.mp4', '2.mp4', '3.mp4', '4.mp4', '5.mp4']
+    video_aleatorio = random.choice(videos)
+
+    context = {
+        'random_video': video_aleatorio,
+        'total_jugadores': Jugador.objects.count(),
+        'total_arbitros': Arbitro.objects.count(),
+        'total_canchas': Cancha.objects.count(),
+        'total_torneos': Torneo.objects.filter(activo=True).count(),
+        'canchas': Cancha.objects.all(),
+        # ... otros datos si los necesitas
+    }
+    return render(request, 'panel_admin.html', context)

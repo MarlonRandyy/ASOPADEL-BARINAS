@@ -1,8 +1,8 @@
 from django.db import models
-from users.models import Usuario  # Asegúrate de que este sea el modelo correcto
+from users.models import Usuario  
 
 # -------------------------------
-# 🏆 TORNEOS
+#  TORNEOS
 # -------------------------------
 class Torneo(models.Model):
     arbitro = models.ForeignKey(Usuario, on_delete=models.SET_NULL, null=True, blank=True, related_name='torneos_asignados')
@@ -19,15 +19,27 @@ class Torneo(models.Model):
     premios = models.TextField(blank=True, null=True)
     jugadores_inscritos = models.ManyToManyField(Usuario, blank=True, related_name='torneos_inscritos')
 
+    @property
+    def estado_actual(self):
+        from datetime import date
+        hoy = date.today()
+        if self.fecha_inicio > hoy:
+            return 'pendiente'
+        elif self.fecha_fin >= hoy:
+            return 'activo'
+        else:
+            return 'finalizado'
+
     def __str__(self):
         return f"{self.nombre} ({self.categoria})"
 
     class Meta:
         ordering = ['fecha_inicio']
         verbose_name_plural = "Torneos"
-
+        
+            
 # -------------------------------
-# 🏟️ CANCHAS
+#  CANCHAS
 # -------------------------------
 class Cancha(models.Model):
     nombre = models.CharField(max_length=100)
@@ -50,7 +62,7 @@ class Cancha(models.Model):
         verbose_name_plural = "Canchas"
 
 # -------------------------------
-# 📊 ESTADÍSTICAS
+#  ESTADÍSTICAS
 # -------------------------------
 class EstadisticaJugador(models.Model):
     jugador = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='estadisticas')
@@ -72,24 +84,7 @@ class EstadisticaJugador(models.Model):
         verbose_name_plural = "Estadísticas de Jugadores"
 
 # -------------------------------
-# 🛒 PRODUCTOS
-# -------------------------------
-class Producto(models.Model):
-    nombre = models.CharField(max_length=100)
-    descripcion = models.TextField()
-    imagen = models.ImageField(upload_to='productos/', blank=True, null=True)
-    precio = models.DecimalField(max_digits=8, decimal_places=2)
-    disponible = models.BooleanField(default=True)
-
-    def __str__(self):
-        return self.nombre
-
-    class Meta:
-        ordering = ['-disponible', 'nombre']
-        verbose_name_plural = "Productos"
-
-# -------------------------------
-# ⚽ PARTIDOS
+# PARTIDOS
 # -------------------------------
 class Partido(models.Model):
     torneo = models.ForeignKey(Torneo, on_delete=models.CASCADE, related_name='partidos')
@@ -99,6 +94,7 @@ class Partido(models.Model):
     jugadores = models.ManyToManyField(Usuario, related_name='partidos_jugados')
     arbitro = models.ForeignKey(Usuario, on_delete=models.SET_NULL, null=True, related_name='partidos_arbitrados')
     marcador = models.CharField(max_length=100, blank=True)  # Ej: "6-4 / 3-6 / 7-5"
+    observaciones = models.TextField(blank=True, null=True)
     estado = models.CharField(max_length=50, choices=[
         ('pendiente', 'Pendiente'),
         ('confirmado', 'Confirmado'),
@@ -114,7 +110,7 @@ class Partido(models.Model):
         verbose_name_plural = "Partidos"
 
 # -------------------------------
-# 🗓️ RESERVA CANCHA
+#  RESERVA CANCHA
 # -------------------------------
 class ReservaCancha(models.Model):
     cancha = models.ForeignKey(Cancha, on_delete=models.CASCADE)
@@ -155,3 +151,4 @@ class Noticia(models.Model):
 
     def __str__(self):
         return self.titulo
+    
