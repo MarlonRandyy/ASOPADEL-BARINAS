@@ -1,31 +1,61 @@
 {% extends 'base.html' %}
+{% block title %}Calendario de {{ cancha.nombre }} | ASO PADÉL{% endblock %}
 
 {% block content %}
-  <h2>Calendario de {{ cancha.nombre }}</h2>
-  <p>Ubicación: {{ cancha.ubicacion }} | Estado: {{ cancha.estado }}</p>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🗓️</span> Calendario de {{ cancha.nombre }}
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 mt-2">
+      📍 Ubicación: <strong>{{ cancha.ubicacion }}</strong> | Estado: 
+      {% if cancha.estado == 'Disponible' %}
+        <span class="bg-accent-green text-white px-2 py-1 rounded-full text-xs font-semibold">🟢 Disponible</span>
+      {% elif cancha.estado == 'Mantenimiento' %}
+        <span class="bg-accent-red text-white px-2 py-1 rounded-full text-xs font-semibold">🔧 Mantenimiento</span>
+      {% else %}
+        <span class="bg-accent-yellow text-navy-dark px-2 py-1 rounded-full text-xs font-semibold">🟡 Reservada</span>
+      {% endif %}
+    </p>
+  </div>
 
-  <table class="table-auto w-full mt-4">
-    <thead>
-      <tr>
-        <th>Fecha</th>
-        <th>Hora Inicio</th>
-        <th>Hora Fin</th>
-        <th>Estado</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for reserva in reservas %}
+  <!-- Tabla de reservas -->
+  <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+    <table class="min-w-full text-sm text-left text-gray-700 dark:text-gray-200">
+      <thead class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100">
         <tr>
-          <td>{{ reserva.fecha }}</td>
-          <td>{{ reserva.hora_inicio }}</td>
-          <td>{{ reserva.hora_fin }}</td>
-          <td>{{ reserva.estado }}</td>
+          <th class="px-4 py-2">Fecha</th>
+          <th class="px-4 py-2">Hora Inicio</th>
+          <th class="px-4 py-2">Hora Fin</th>
+          <th class="px-4 py-2">Estado</th>
         </tr>
-      {% empty %}
-        <tr>
-          <td colspan="4" class="text-center text-gray-500">No hay reservas registradas para esta cancha.</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {% for reserva in reservas %}
+          <tr class="border-b dark:border-gray-600">
+            <td class="px-4 py-2">{{ reserva.fecha }}</td>
+            <td class="px-4 py-2">{{ reserva.hora_inicio }}</td>
+            <td class="px-4 py-2">{{ reserva.hora_fin }}</td>
+            <td class="px-4 py-2">
+              {% if reserva.estado == 'confirmada' %}
+                <span class="bg-accent-green text-white px-2 py-1 rounded-full text-xs font-semibold">✅ Confirmada</span>
+              {% elif reserva.estado == 'pendiente' %}
+                <span class="bg-accent-yellow text-navy-dark px-2 py-1 rounded-full text-xs font-semibold">⏳ Pendiente</span>
+              {% else %}
+                <span class="bg-accent-red text-white px-2 py-1 rounded-full text-xs font-semibold">❌ Cancelada</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-gray-500 dark:text-gray-400 py-4">
+              No hay reservas registradas para esta cancha.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock %}

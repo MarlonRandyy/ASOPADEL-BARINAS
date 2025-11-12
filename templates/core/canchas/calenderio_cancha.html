@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Calendario de {{ cancha.nombre }} | ASO PADÉL{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🏟️</span> Calendario de {{ cancha.nombre }}
+    </h2>
+  </div>
+
+  <!-- Lista de reservas -->
+  <div class="space-y-4">
+    {% for reserva in reservas %}
+      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md flex flex-col md:flex-row justify-between items-start md:items-center">
+        <div>
+          <p class="text-lg font-semibold text-navy-dark dark:text-white">
+            📅 {{ reserva.fecha }} | 🕒 {{ reserva.hora_inicio }} - {{ reserva.hora_fin }}
+          </p>
+        </div>
+        <div class="mt-2 md:mt-0">
+          {% if reserva.estado == 'confirmada' %}
+            <span class="bg-accent-green text-white text-xs font-semibold px-3 py-1 rounded-full">✅ Confirmada</span>
+          {% elif reserva.estado == 'pendiente' %}
+            <span class="bg-accent-yellow text-navy-dark text-xs font-semibold px-3 py-1 rounded-full">⏳ Pendiente</span>
+          {% else %}
+            <span class="bg-accent-red text-white text-xs font-semibold px-3 py-1 rounded-full">❌ Cancelada</span>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-gray-500 dark:text-gray-400">No hay reservas registradas para esta cancha.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

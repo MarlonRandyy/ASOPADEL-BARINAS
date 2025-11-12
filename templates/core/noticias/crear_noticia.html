@@ -1,11 +1,27 @@
 {% extends 'base.html' %}
-{% block title %}Crear Noticia{% endblock %}
+{% block title %}Crear Noticia | ASO PADÉL{% endblock %}
 
 {% block content %}
-<h2>📝 Crear nueva noticia</h2>
-<form method="post" enctype="multipart/form-data">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit" class="btn">📢 Publicar noticia</button>
-</form>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-accent-yellow text-4xl mr-3">📝</span> Crear nueva noticia
+    </h2>
+  </div>
+
+  <!-- Formulario -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 max-w-3xl mx-auto">
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="text-right">
+        <button type="submit" class="btn-verde py-3 px-6 rounded-lg font-bold text-sm shadow-md transition duration-300">
+          📢 Publicar noticia
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock %}

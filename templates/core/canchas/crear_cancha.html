@@ -1,10 +1,25 @@
 {% extends 'base.html' %}
-{% block content %}
-<h2 class="titulo-seccion">Registrar nueva cancha</h2>
+{% block title %}Registrar nueva cancha | ASO PADÉL{% endblock %}
 
-<form method="POST" enctype="multipart/form-data" class="form-cancha">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit" class="btn-crear">Crear cancha</button>
-</form>
+{% block content %}
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🏟️</span> Registrar nueva cancha
+    </h2>
+  </div>
+
+  <!-- Formulario -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 max-w-2xl mx-auto">
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button type="submit" class="btn-verde w-full py-3 px-6 rounded-lg font-bold text-sm shadow-md transition duration-300">
+        ➕ Crear cancha
+      </button>
+    </form>
+  </div>
+</div>
 {% endblock %}

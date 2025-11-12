@@ -1,15 +1,37 @@
 {% extends 'base.html' %}
-{% block title %}Crear Partido{% endblock %}
+{% block title %}Crear Partido | ASO PADÉL{% endblock %}
 
 {% block content %}
-<h2>🎾 Crear Partido</h2>
-<p>Estás a punto de registrar un nuevo encuentro. Cada partido que documentas es parte de la historia deportiva.</p>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🎾</span> Crear Partido
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 mt-2">
+      Estás a punto de registrar un nuevo encuentro. Cada partido que documentas es parte de la historia deportiva.
+    </p>
+  </div>
 
-<form method="POST">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Registrar Partido</button>
-</form>
+  <!-- Formulario -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 max-w-3xl mx-auto">
+    <form method="POST" class="space-y-6">
+      {% csrf_token %}
+      {{ form.as_p }}
 
-<a href="{% url 'core:admin_torneos_list' %}">← Volver a torneos</a>
+      <div class="text-right">
+        <button type="submit" class="btn-verde py-3 px-6 rounded-lg font-bold text-sm shadow-md transition duration-300">
+          ✅ Registrar Partido
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Enlace de retorno -->
+  <div class="mt-6 text-center">
+    <a href="{% url 'core:admin_torneos_list' %}" class="text-sky-padel hover:underline text-sm font-medium">
+      ← Volver a torneos
+    </a>
+  </div>
+</div>
 {% endblock %}

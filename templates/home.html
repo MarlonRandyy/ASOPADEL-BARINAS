@@ -140,7 +140,9 @@
                         <div class="noticia-contenido" style="padding-top: 15px;">
                             <h4 style="color: var(--color-accent-neon);">{{ noticia.titulo }}</h4>
                             <p style="color: var(--color-text-secondary);">{{ noticia.cuerpo|truncatewords:20 }}</p>
-                            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--color-text-secondary);"><em>Publicado el {{ noticia.fecha_publicacion }}</em></p>
+                            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--color-text-secondary);">
+                                <em>Publicado el {{ noticia.fecha_publicacion }}</em>
+                            </p>
                         </div>
                     </div>
                 {% endfor %}

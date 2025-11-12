@@ -1,74 +1,105 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Panel del Árbitro | ASO PADÉL{% endblock %}
 
 {% block content %}
-<!-- Cargamos Tailwind CSS y configuramos la paleta de colores -->
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    'navy-dark': '#0A1C36', /* Azul Marino */
-                    'sky-padel': '#00BFFF', /* Celeste Vibrante */
-                    'gray-light': '#F8F9FA', /* Fondo */
-                    'accent-green': '#10B981', /* Verde para crear/acciones positivas */
-                    'accent-red': '#EF4444', /* Rojo para peligro/cerrar sesión */
-                    'accent-yellow': '#F59E0B', /* Amarillo para advertencias/pendientes */
-                },
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                }
-            }
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'navy-dark': '#0A1C36',
+          'sky-padel': '#00BFFF',
+          'gray-light': '#F8F9FA',
+          'accent-green': '#10B981',
+          'accent-red': '#EF4444',
+          'accent-yellow': '#F59E0B',
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
         }
+      }
     }
+  }
 
-    /* Estilo del botón de logout */
-    .btn-rojo {
-        background-color: theme('colors.accent-red');
-        padding: 0.5rem 1rem;
-        border-radius: 0.5rem;
-        font-weight: 600;
-        color: white;
-        transition: background-color 0.2s;
-    }
-    .btn-rojo:hover {
-        background-color: #DC2626;
-    }
+  .btn-rojo {
+    background-color: #EF4444;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background-color 0.2s ease;
+  }
 
-    /* Estilo de la tabla de datos */
-    .data-table th, .data-table td {
-        padding: 0.75rem 1rem;
-        text-align: left;
-    }
-    .data-table th {
-        background-color: #E5E7EB;
-        font-weight: 600;
-        color: #374151;
-    }
-    .data-table tbody tr:nth-child(even) {
-        background-color: #F9FAFB;
-    }
+  .btn-rojo:hover {
+    background-color: #DC2626;
+  }
+
+  .data-table th, .data-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+  }
+
+  .data-table th {
+    background-color: #E5E7EB;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background-color: #F9FAFB;
+  }
+
+  .btn-verde {
+  background-color: #10B981;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background-color 0.2s ease;
+}
+
+.btn-verde:hover {
+  background-color: #059669;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
 </style>
 
-<div class="min-h-screen bg-gray-light p-4 md:p-10">
-    <!-- Header y Logout -->
-    <header class="flex justify-between items-center mb-8 border-b pb-4">
-        <div class="flex items-center">
-            <h1 class="text-3xl font-extrabold text-navy-dark">
-                <span class="text-sky-padel text-4xl mr-2">👨‍⚖️</span> Panel del Árbitro
-            </h1>
-        </div>
-        <form method="POST" action="{% url 'users:logout' %}">
-            {% csrf_token %}
-            <span class="hidden md:inline-block text-gray-600 mr-4">👋 Bienvenido, {{ user.first_name }}</span>
-            <button type="submit" class="btn-rojo text-sm">
-                <i class="fas fa-sign-out-alt"></i> Cerrar sesión
-            </button>
-        </form>
-    </header>
-    {% if messages %}
-  <div class="mb-6 space-y-3">
+<!-- Hero con video motivacional -->
+<header class="hero-container relative w-full h-[400px] overflow-hidden mb-10 rounded-xl shadow-xl">
+  <video id="heroVideo" autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover z-0">
+    <source src="{% static 'videos/3.mp4' %}" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent z-10"></div>
+  <div class="relative z-20 flex flex-col items-center justify-center h-full text-center text-white px-6">
+    <h1 class="text-4xl lg:text-5xl font-extrabold mb-2">Panel del Árbitro</h1>
+    <p class="text-lg text-gray-200">Gestiona resultados y asegura la transparencia de cada partido.</p>
+  </div>
+</header>
+
+<!-- Header y Logout -->
+<div class="flex justify-between items-center mb-8 border-b pb-4 px-4 md:px-10">
+  <div class="flex items-center">
+    <h1 class="text-3xl font-extrabold text-navy-dark">
+      <span class="text-sky-padel text-4xl mr-2">👨‍⚖️</span> Panel del Árbitro
+    </h1>
+  </div>
+  <form method="POST" action="{% url 'users:logout' %}">
+    {% csrf_token %}
+    <span class="hidden md:inline-block text-gray-600 mr-4">👋 Bienvenido, {{ user.first_name }}</span>
+    <button type="submit" class="btn-rojo text-sm">
+      🔓 Cerrar sesión
+    </button>
+  </form>
+</div>
+
+<!-- Mensajes del sistema -->
+{% if messages %}
+  <div class="mb-6 space-y-3 px-4 md:px-10">
     {% for message in messages %}
       <div class="p-4 rounded-lg shadow-md
         {% if message.tags == 'success' %}
@@ -83,14 +114,12 @@
       </div>
     {% endfor %}
   </div>
-`   {% endif %}
+{% endif %}
 
-    <p class="text-gray-500 text-lg mb-10">Tu gestión garantiza la integridad de cada partido y torneo.</p>
+<p class="text-gray-500 text-lg mb-10 px-4 md:px-10">Tu gestión garantiza la integridad de cada partido y torneo.</p>
 
- {% now "Y-m-d" as today %}
-
-<!-- Sección 1: Acción Prioritaria (Registrar Resultados) -->
-<section class="mb-10">
+<!-- Sección 1: Partidos sin resultado -->
+<section class="mb-10 px-4 md:px-10">
   <div class="bg-navy-dark p-6 md:p-8 rounded-2xl shadow-2xl">
     <h2 class="text-2xl font-bold text-accent-yellow mb-2">📝 Partidos Finalizados sin Resultado</h2>
     <p class="text-gray-300 text-lg mb-6">Carga los marcadores para actualizar el ranking del torneo.</p>
@@ -100,22 +129,21 @@
         {% for partido in partidos_finalizados %}
           <li class="bg-white p-4 rounded-xl shadow-md flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
-                <p class="font-bold text-navy-dark">{{ partido.torneo.nombre }} - {{ partido.fase }}</p>
-                <p class="text-sm text-gray-600">
+              <p class="font-bold text-navy-dark">{{ partido.torneo.nombre }} - {{ partido.fase }}</p>
+              <p class="text-sm text-gray-600">
                 {{ partido.fecha }} a las {{ partido.hora }} | Cancha {{ partido.cancha.nombre }}
-                </p>
+              </p>
             </div>
-
             {% if partido.marcador %}
-                <span class="text-sm text-gray-500 mt-3 md:mt-0">
+              <span class="text-sm text-gray-500 mt-3 md:mt-0">
                 ✅ Resultado registrado: <strong>{{ partido.marcador }}</strong>
-                </span>
+              </span>
             {% else %}
-                <a href="{% url 'core:registrar_resultado' partido.id %}" class="bg-accent-green hover:bg-green-600 text-white py-2 px-4 rounded-lg font-semibold text-sm transition duration-300 shadow-md hover:shadow-lg mt-3 md:mt-0">
+              <a href="{% url 'core:registrar_resultado' partido.id %}" class="bg-accent-green hover:bg-green-600 text-white py-2 px-4 rounded-lg font-semibold text-sm transition duration-300 shadow-md hover:shadow-lg mt-3 md:mt-0">
                 📝 Registrar Resultado
-                </a>
+              </a>
             {% endif %}
-            </li>
+          </li>
         {% endfor %}
       </ul>
     {% else %}
@@ -124,165 +152,149 @@
   </div>
 </section>
 
-<!-- Sección 2: Estado Operacional de Canchas -->
-<section class="mb-10">
-  <div class="bg-white p-6 rounded-xl shadow-lg">
-    <h2 class="text-2xl font-bold text-navy-dark mb-4">🟢 Estado Operacional de Canchas</h2>
-    <table class="w-full text-sm text-left text-gray-700">
-      <thead class="bg-gray-200 text-gray-800">
-        <tr>
-          <th>#</th>
-          <th>Cancha</th>
-          <th>Tipo</th>
-          <th>Ubicación</th>
-          <th>Estado</th>
-          <th>Acción</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for cancha in canchas %}
-          <tr class="border-b">
-            <td>{{ forloop.counter }}</td>
-            <td>{{ cancha.nombre }}</td>
-            <td>{{ cancha.tipo }}</td>
-            <td>{{ cancha.ubicacion }}</td>
-            <td>{{ cancha.estado }}</td>
-            <td>
-              <a href="{% url 'core:calendario_cancha' cancha.id %}" class="text-blue-600 hover:underline">Ver Calendario</a>
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const videos = [
+      "{% static 'videos/1.mp4' %}",
+      "{% static 'videos/2.mp4' %}",
+      "{% static 'videos/3.mp4' %}"
+    ];
+    let current = 0;
+    const video = document.getElementById('heroVideo');
+    function playNextVideo() {
+      current = (current + 1) % videos.length;
+      video.loop = false;
+      video.src = videos[current];
+      video.load();
+      video.play().catch(err => console.warn("Error al reproducir video", err));
+    }
+    video.addEventListener('ended', playNextVideo);
+    video.play().catch(err => console.warn("Autoplay bloqueado", err));
+  });
+</script>
+{% endblock %}
 
-    <!-- Sección 2: Próximos Partidos y Torneos Asignados (Flujo de trabajo) -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-
-        <!-- Columna Izquierda: Próximos Partidos (Lo más urgente) -->
-        <section class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg border-t-4 border-sky-padel">
-            <h3 class="text-2xl font-semibold text-navy-dark mb-4 border-b pb-2 flex items-center">
-                <span class="mr-3 text-3xl">🗓️</span> Próximos Partidos Asignados
-            </h3>
-            <p class="text-gray-500 mb-4">Tu agenda para los próximos encuentros.</p>
-            
-            {% if partidos_proximos %}
-                <ul class="divide-y divide-gray-200">
-                    {% for partido in partidos_proximos %}
-                        <li class="py-3 flex flex-col md:flex-row justify-between items-start md:items-center">
-                            <div>
-                                <p class="font-bold text-gray-800">
-                                    {{ partido.torneo.nombre }} - {{ partido.fase }}
-                                </p>
-                                <p class="text-sm text-gray-600">
-                                    <span class="font-semibold text-navy-dark">{{ partido.fecha }}</span> a las <span class="font-semibold text-navy-dark">{{ partido.hora }}</span>
-                                </p>
-                            </div>
-                            <div class="mt-2 md:mt-0 text-right">
-                                <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full whitespace-nowrap">
-                                    Cancha {{ partido.cancha.nombre }}
-                                </span>
-                            </div>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <div class="p-4 bg-gray-50 text-center rounded-lg">
-                    <p class="text-gray-500">No tienes partidos asignados en tu agenda próxima.</p>
-                </div>
-            {% endif %}
-        </section>
-        
-        <!-- Columna Derecha: Torneos Asignados (Vista general) -->
-        <section class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-green">
-            <h3 class="text-2xl font-semibold text-navy-dark mb-4 border-b pb-2 flex items-center">
-                <span class="mr-3 text-3xl">🏆</span> Torneos Asignados
-            </h3>
-            <p class="text-gray-500 mb-4">Todos los eventos bajo tu jurisdicción.</p>
-            
-            {% if torneos %}
-                <ul class="space-y-3">
-                    {% for torneo in torneos %}
-                        <li class="p-3 border rounded-lg bg-gray-50 hover:bg-gray-100 transition duration-150">
-                            <p class="font-bold text-sm text-gray-800">{{ torneo.nombre }}</p>
-                            <div class="flex justify-between items-center text-xs mt-1">
-                                <span class="text-gray-500">{{ torneo.categoria }}</span>
-                                <span class="font-semibold text-accent-green">
-                                    Inicio: {{ torneo.fecha_inicio }}
-                                </span>
-                            </div>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <p class="empty-state text-gray-500 text-center py-4">No tienes torneos asignados actualmente.</p>
-            {% endif %}
-        </section>
-
-    </div>
-
-    <!-- Sección 3: Estado de Canchas (Información de referencia) -->
-    <section class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-yellow">
-        <h3 class="text-2xl font-semibold text-navy-dark mb-4 border-b pb-2 flex items-center">
-            <span class="mr-3 text-3xl">🏟️</span> Estado Operacional de Canchas
-        </h3>
-        <p class="text-gray-500 mb-4">Revisa la disponibilidad de las canchas para posibles reubicaciones de partidos.</p>
-        
-        {% if canchas %}
-            <div class="overflow-x-auto">
-                <table class="data-table min-w-full rounded-lg overflow-hidden">
-                    <thead>
-                        <tr>
-                            <th>Cancha</th>
-                            <th>Tipo</th>
-                            <th>Ubicación</th>
-                            <th>Estado</th>
-                            <th>Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for cancha in canchas %}
-                            <tr>
-                                <td><strong class="text-navy-dark">{{ cancha.nombre }}</strong></td>
-                                <td>{{ cancha.tipo }}</td>
-                                <td>{{ cancha.ubicacion }}</td>
-                                    <td>
-                                    {% if cancha.estado == 'Disponible' %}
-                                        <span class="bg-accent-green text-white text-xs font-semibold px-2 py-1 rounded-full">🟢 Disponible</span>
-                                    {% elif cancha.estado == 'Mantenimiento' %}
-                                        <span class="bg-accent-red text-white text-xs font-semibold px-2 py-1 rounded-full">🔧 Mantenimiento</span>
-                                    {% else %}
-                                        <span class="bg-accent-yellow text-navy-dark text-xs font-semibold px-2 py-1 rounded-full">🟡 Reservada</span>
-                                    {% endif %}
-                                    </td>
-                                <td>
-                                <a href="{% url 'core:calendario_cancha' cancha.id %}" class="text-sky-padel hover:underline text-sm">Ver Calendario</a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% else %}
-            <p class="empty-state text-gray-500 text-center py-4">No hay información de canchas para mostrar.</p>
-        {% endif %}
-    </section>
-
-** registrar resultado **
-    {% if user.is_superuser or user.es_arbitro %}
-  <div class="mt-4 mb-6">
-    <a href="{% url 'core:admin_create_match' %}" class="inline-block bg-accent-green hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300">
+<!-- Acción Prioritaria: Crear Partido -->
+<!-- Acción Prioritaria: Crear Partido -->
+{% if user.is_superuser or user.es_arbitro %}
+  <div class="mt-10 mb-6 text-right px-8 lg:px-10">
+    <a href="{% url 'core:admin_create_match' %}" class="btn-verde inline-block">
       ➕ Crear Partido
     </a>
   </div>
-   {% endif %}
+{% endif %}
 
 
+<!-- Sección 3: Próximos Partidos y Torneos Asignados -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10 px-4 md:px-10">
 
-    <!-- Mensaje de pie de página -->
-    <div class="mt-12 text-center text-gray-400 text-sm">
-        <p>Tu rol es esencial en ASO PADÉL. Gracias por tu dedicación.</p>
+  <!-- Próximos Partidos -->
+  <section class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg border-t-4 border-sky-padel">
+    <h3 class="text-2xl font-semibold text-navy-dark mb-4 border-b pb-2 flex items-center">
+      <span class="mr-3 text-3xl">🗓️</span> Próximos Partidos Asignados
+    </h3>
+    <p class="text-gray-500 mb-4">Tu agenda para los próximos encuentros.</p>
+
+    {% if partidos_proximos %}
+      <ul class="divide-y divide-gray-200">
+        {% for partido in partidos_proximos %}
+          <li class="py-3 flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div>
+              <p class="font-bold text-gray-800">{{ partido.torneo.nombre }} - {{ partido.fase }}</p>
+              <p class="text-sm text-gray-600">
+                <span class="font-semibold text-navy-dark">{{ partido.fecha }}</span> a las <span class="font-semibold text-navy-dark">{{ partido.hora }}</span>
+              </p>
+            </div>
+            <div class="mt-2 md:mt-0 text-right">
+              <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full whitespace-nowrap">
+                Cancha {{ partido.cancha.nombre }}
+              </span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="p-4 bg-gray-50 text-center rounded-lg">
+        <p class="text-gray-500">No tienes partidos asignados en tu agenda próxima.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Torneos Asignados -->
+  <section class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-green">
+    <h3 class="text-2xl font-semibold text-navy-dark mb-4 border-b pb-2 flex items-center">
+      <span class="mr-3 text-3xl">🏆</span> Torneos Asignados
+    </h3>
+    <p class="text-gray-500 mb-4">Todos los eventos bajo tu jurisdicción.</p>
+
+    {% if torneos %}
+      <ul class="space-y-3">
+        {% for torneo in torneos %}
+          <li class="p-3 border rounded-lg bg-gray-50 hover:bg-gray-100 transition duration-150">
+            <p class="font-bold text-sm text-gray-800">{{ torneo.nombre }}</p>
+            <div class="flex justify-between items-center text-xs mt-1">
+              <span class="text-gray-500">{{ torneo.categoria }}</span>
+              <span class="font-semibold text-accent-green">Inicio: {{ torneo.fecha_inicio }}</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-gray-500 text-center py-4">No tienes torneos asignados actualmente.</p>
+    {% endif %}
+  </section>
+</div>
+
+<!-- Estado de Canchas (Referencia) -->
+<section class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-yellow px-4 md:px-10">
+  <h3 class="text-2xl font-semibold text-navy-dark mb-4 border-b pb-2 flex items-center">
+    <span class="mr-3 text-3xl">🏟️</span> Estado Operacional de Canchas
+  </h3>
+  <p class="text-gray-500 mb-4">Revisa la disponibilidad de las canchas para posibles reubicaciones de partidos.</p>
+
+  {% if canchas %}
+    <div class="overflow-x-auto">
+      <table class="data-table min-w-full rounded-lg overflow-hidden">
+        <thead>
+          <tr>
+            <th>Cancha</th>
+            <th>Tipo</th>
+            <th>Ubicación</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cancha in canchas %}
+            <tr>
+              <td><strong class="text-navy-dark">{{ cancha.nombre }}</strong></td>
+              <td>{{ cancha.tipo }}</td>
+              <td>{{ cancha.ubicacion }}</td>
+              <td>
+                {% if cancha.estado == 'Disponible' %}
+                  <span class="bg-accent-green text-white text-xs font-semibold px-2 py-1 rounded-full">🟢 Disponible</span>
+                {% elif cancha.estado == 'Mantenimiento' %}
+                  <span class="bg-accent-red text-white text-xs font-semibold px-2 py-1 rounded-full">🔧 Mantenimiento</span>
+                {% else %}
+                  <span class="bg-accent-yellow text-navy-dark text-xs font-semibold px-2 py-1 rounded-full">🟡 Reservada</span>
+                {% endif %}
+              </td>
+              <td>
+                <a href="{% url 'core:calendario_cancha' cancha.id %}" class="text-sky-padel hover:underline text-sm">Ver Calendario</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+  {% else %}
+    <p class="text-gray-500 text-center py-4">No hay información de canchas para mostrar.</p>
+  {% endif %}
+</section>
+
+<!-- Footer -->
+<div class="mt-12 text-center text-gray-400 text-sm px-4 md:px-10">
+  <p>Tu rol es esencial en ASO PADÉL. Gracias por tu dedicación.</p>
 </div>
 {% endblock %}

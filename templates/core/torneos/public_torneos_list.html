@@ -1,6 +1,54 @@
 {% extends 'base.html' %}
-{% block title %}Torneos disponibles{% endblock %}
+{% block title %}Torneos disponibles | ASO PADÉL{% endblock %}
+
 {% block content %}
-<h2>📅 Torneos disponibles</h2>
-<p>Aquí se mostrarán los torneos activos, con filtros y tabla visual.</p>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">📅</span> Torneos disponibles
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 mt-2">
+      Aquí se mostrarán los torneos activos, con filtros y tabla visual.
+    </p>
+  </div>
+
+  <!-- Tabla de torneos -->
+  {% if torneos %}
+  <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+    <table class="min-w-full text-sm text-left text-gray-700 dark:text-gray-200">
+      <thead class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100">
+        <tr>
+          <th class="px-4 py-2">🏆 Nombre</th>
+          <th class="px-4 py-2">📍 Ubicación</th>
+          <th class="px-4 py-2">📅 Fecha</th>
+          <th class="px-4 py-2">🎯 Categoría</th>
+          <th class="px-4 py-2">🔄 Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for torneo in torneos %}
+        <tr class="border-b dark:border-gray-600">
+          <td class="px-4 py-2 font-semibold">{{ torneo.nombre }}</td>
+          <td class="px-4 py-2">{{ torneo.ubicacion }}</td>
+          <td class="px-4 py-2">{{ torneo.fecha_inicio }} - {{ torneo.fecha_fin }}</td>
+          <td class="px-4 py-2">{{ torneo.categoria }}</td>
+          <td class="px-4 py-2">
+            {% if torneo.estado == 'activo' %}
+              <span class="text-green-600 font-semibold">✅ Activo</span>
+            {% elif torneo.estado == 'finalizado' %}
+              <span class="text-gray-500 font-semibold">🏁 Finalizado</span>
+            {% else %}
+              <span class="text-yellow-600 font-semibold">⏳ Pendiente</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-center text-gray-500 dark:text-gray-400 mt-6">No hay torneos disponibles en este momento.</p>
+  {% endif %}
+</div>
 {% endblock %}

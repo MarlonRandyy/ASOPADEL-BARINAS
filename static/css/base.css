@@ -416,3 +416,74 @@ p { font-size: 1rem; line-height: 1.6; color: var(--color-text-secondary); }
         font-size: 3rem;
     }
 }
+
+/* === Sistema de botones ASOPADAL ===
+.btn-verde      → Confirmar, Crear, Guardar
+.btn-rojo       → Cancelar, Crítico
+.btn-editar     → Modificar
+.btn-eliminar   → Ícono de papelera
+.btn-secundario → Ver detalles, enlaces suaves
+*/
+
+/* === Botones reutilizables === */
+
+/* Verde: Confirmar, Crear, Guardar */
+.btn-verde {
+  background-color: #10B981;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-verde:hover {
+  background-color: #059669;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Rojo: Cancelar, Eliminar */
+.btn-rojo,
+.btn-eliminar {
+  background-color: #EF4444;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease;
+}
+.btn-rojo:hover,
+.btn-eliminar:hover {
+  background-color: #DC2626;
+}
+
+/* Amarillo: Editar */
+.btn-editar {
+  background-color: #FBBF24;
+  color: #0A1C36;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+.btn-editar:hover {
+  background-color: #F59E0B;
+}
+
+/* Azul: Acción secundaria */
+.btn-secundario {
+  background-color: transparent;
+  color: #0EA5E9;
+  border: 2px solid #0EA5E9;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-secundario:hover {
+  background-color: #0EA5E9;
+  color: white;
+}
+
+/* Carrusel Horizontal de Noticias */

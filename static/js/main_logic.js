@@ -76,3 +76,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     autoScroll();
 });
+
+//carrusel con pausa al hover
+
+document.addEventListener("DOMContentLoaded", () => {
+  const carrusel = document.getElementById("carrusel-track");
+  if (!carrusel) return;
+
+  // Duplicar contenido si hay suficientes noticias
+  if (carrusel.children.length >= 4) {
+    carrusel.innerHTML += carrusel.innerHTML;
+  }
+
+  let pausado = false;
+  const velocidad = 0.6;
+
+  function autoScroll() {
+    if (!pausado) {
+      carrusel.scrollLeft += velocidad;
+      if (carrusel.scrollLeft >= carrusel.scrollWidth / 2) {
+        carrusel.scrollLeft = 0;
+      }
+    }
+    requestAnimationFrame(autoScroll);
+  }
+
+  carrusel.addEventListener("mouseenter", () => pausado = true);
+  carrusel.addEventListener("mouseleave", () => pausado = false);
+
+  autoScroll();
+});

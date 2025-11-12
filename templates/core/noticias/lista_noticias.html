@@ -1,30 +1,44 @@
 {% extends 'base.html' %}
-{% block title %}Noticias publicadas{% endblock %}
+{% block title %}Noticias publicadas | ASO PADÉL{% endblock %}
 
 {% block content %}
-<h2>📰 Noticias publicadas</h2>
-<a href="{% url 'core:admin_create_noticia' %}" class="btn">➕ Crear nueva noticia</a>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8 flex justify-between items-center">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">📰</span> Noticias publicadas
+    </h2>
+    <a href="{% url 'core:admin_create_noticia' %}" class="btn-verde px-6 py-2 rounded-lg font-semibold text-sm shadow-md">
+      ➕ Crear nueva noticia
+    </a>
+  </div>
 
-<ul class="lista-noticias">
-  {% for noticia in noticias %}
-    <li>
-      <h3>{{ noticia.titulo }}</h3>
-      <p>{{ noticia.cuerpo|truncatewords:30 }}</p>
-      <small>📅 {{ noticia.fecha_publicacion }} | ✍️ {{ noticia.autor.get_full_name }}</small>
+  <!-- Lista de noticias -->
+  <div class="space-y-6">
+    {% for noticia in noticias %}
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 space-y-3">
+        <h3 class="text-xl font-bold text-navy-dark dark:text-white">{{ noticia.titulo }}</h3>
+        <p class="text-gray-700 dark:text-gray-200">{{ noticia.cuerpo|truncatewords:30 }}</p>
+        <small class="text-sm text-gray-500 dark:text-gray-400 block">
+          📅 {{ noticia.fecha_publicacion }} | ✍️ {{ noticia.autor.get_full_name }}
+        </small>
 
-      <!-- Botones de acción -->
-      <div class="acciones-noticia">
-        <a href="{% url 'core:admin_edit_noticia' noticia.id %}" class="btn-editar">✏️ Editar</a>
-
-        <!-- Eliminación con confirmación JS -->
-        <form action="{% url 'core:admin_delete_noticia' noticia.id %}" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta noticia?');">
-          {% csrf_token %}
-          <button type="submit" class="btn-eliminar">🗑️ Eliminar</button>
-        </form>
+        <!-- Acciones -->
+        <div class="flex gap-3 pt-2">
+          <a href="{% url 'core:admin_edit_noticia' noticia.id %}" class="btn-editar px-4 py-2 rounded-lg text-sm font-semibold bg-yellow-400 text-navy-dark hover:bg-yellow-500 transition">
+            ✏️ Editar
+          </a>
+          <form action="{% url 'core:admin_delete_noticia' noticia.id %}" method="post" onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta noticia?');">
+            {% csrf_token %}
+            <button type="submit" class="btn-eliminar px-4 py-2 rounded-lg text-sm font-semibold bg-red-500 text-white hover:bg-red-600 transition">
+              🗑️ Eliminar
+            </button>
+          </form>
+        </div>
       </div>
-    </li>
-  {% empty %}
-    <li>No hay noticias publicadas aún.</li>
-  {% endfor %}
-</ul>
+    {% empty %}
+      <p class="text-center text-gray-500 dark:text-gray-400">No hay noticias publicadas aún.</p>
+    {% endfor %}
+  </div>
+</div>
 {% endblock %}

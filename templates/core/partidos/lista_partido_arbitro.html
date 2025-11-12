@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Partidos Arbitrados | ASO PADÉL{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🧑‍⚖️</span> Partidos Arbitrados
+    </h2>
+  </div>
+
+  <!-- Lista de partidos -->
+  <div class="space-y-4">
+    {% for partido in partidos %}
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 flex flex-col md:flex-row justify-between items-start md:items-center">
+        <div>
+          <p class="text-lg font-semibold text-navy-dark dark:text-white">
+            📅 {{ partido.fecha }} — 🏆 {{ partido.torneo.nombre }}
+          </p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Estado: {{ partido.estado|title }}</p>
+        </div>
+        <div class="mt-2 md:mt-0">
+          <a href="{% url 'core:detalles_partido' partido.id %}" class="btn-secundario px-4 py-2 rounded-lg text-sm font-semibold text-sky-padel border border-sky-padel hover:bg-sky-padel hover:text-white transition">
+            🔍 Ver Detalles
+          </a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-gray-500 dark:text-gray-400">No hay partidos arbitrados registrados aún.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

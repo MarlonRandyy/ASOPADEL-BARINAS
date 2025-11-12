@@ -1,37 +1,45 @@
 {% extends 'base.html' %}
+{% block title %}Registrar Resultado | ASO PADÉL{% endblock %}
 
 {% block content %}
-<div class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow-xl">
-  <h2 class="text-2xl font-bold text-navy-dark mb-4">📝 Registrar Resultado</h2>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <div class="max-w-3xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-xl shadow-xl">
+    <h2 class="text-2xl font-bold text-navy-dark dark:text-white mb-4 flex items-center">
+      <span class="text-accent-yellow text-3xl mr-2">📝</span> Registrar Resultado
+    </h2>
 
-  <p class="text-gray-600 mb-6">
-    Partido: <span class="font-semibold">{{ partido.torneo.nombre }}</span> |
-    Fecha: <span class="font-semibold">{{ partido.fecha }}</span> |
-    Hora: <span class="font-semibold">{{ partido.hora }}</span> |
-    Cancha: <span class="font-semibold">{{ partido.cancha.nombre }}</span>
-  </p>
-
-  <form method="post" novalidate>
-    {% csrf_token %}
-    <div class="mb-4">
-      <label for="id_marcador" class="block text-sm font-medium text-gray-700">Marcador final</label>
-      {{ form.marcador }}
-      {% if form.marcador.errors %}
-        <p class="text-red-600 text-sm mt-1">{{ form.marcador.errors.0 }}</p>
-      {% endif %}
+    <div class="text-gray-600 dark:text-gray-300 mb-6 space-y-1">
+      <p>🎯 Partido: <span class="font-semibold">{{ partido.torneo.nombre }}</span></p>
+      <p>📅 Fecha: <span class="font-semibold">{{ partido.fecha }}</span></p>
+      <p>🕒 Hora: <span class="font-semibold">{{ partido.hora }}</span></p>
+      <p>🏟️ Cancha: <span class="font-semibold">{{ partido.cancha.nombre }}</span></p>
     </div>
 
-    <div class="mb-6">
-      <label for="id_observaciones" class="block text-sm font-medium text-gray-700">Observaciones</label>
-      {{ form.observaciones }}
-      {% if form.observaciones.errors %}
-        <p class="text-red-600 text-sm mt-1">{{ form.observaciones.errors.0 }}</p>
-      {% endif %}
-    </div>
+    <form method="post" novalidate class="space-y-6">
+      {% csrf_token %}
 
-    <button type="submit" class="bg-accent-green hover:bg-green-600 text-white py-2 px-6 rounded-lg font-semibold transition duration-300 shadow-md hover:shadow-lg">
-      ✅ Guardar resultado
-    </button>
-  </form>
+      <div>
+        <label for="id_marcador" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Marcador final</label>
+        {{ form.marcador }}
+        {% if form.marcador.errors %}
+          <p class="text-red-600 text-sm mt-1">{{ form.marcador.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_observaciones" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Observaciones</label>
+        {{ form.observaciones }}
+        {% if form.observaciones.errors %}
+          <p class="text-red-600 text-sm mt-1">{{ form.observaciones.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="text-right">
+        <button type="submit" class="btn-verde inline-block py-2 px-6 rounded-lg font-semibold text-sm shadow-md transition duration-300">
+          ✅ Guardar resultado
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
 {% endblock %}

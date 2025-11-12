@@ -42,7 +42,7 @@ urlpatterns = [
     path('admin-gestion/canchas/crear/', views.admin_create_court, name='admin_create_court'),
     path('admin-gestion/canchas/<int:cancha_id>/editar/', views.admin_edit_court, name='admin_edit_court'),
     path('admin-gestion/canchas/<int:cancha_id>/eliminar/', views.admin_delete_court, name='admin_delete_court'),
-    path('admin/canchas/estado/', views.admin_estado_canchas, name='admin_estado_canchas'),
+   # path('admin/canchas/estado/', views.admin_estado_canchas, name='admin_estado_canchas'),
     
     # 🎾 Jugadores (Admin)
     path('admin-gestion/jugadores/', views.admin_player_list, name='admin_player_list'),
@@ -72,7 +72,9 @@ urlpatterns = [
     path('admin-gestion/noticias/<int:noticia_id>/editar/', views.admin_edit_noticia, name='admin_edit_noticia'),
     path('admin-gestion/noticias/<int:noticia_id>/eliminar/', views.admin_delete_noticia, name='admin_delete_noticia'),
 
-   
+
+    path('panel-admin/calendario/cancha/<int:cancha_id>/', views.admin_calendario_cancha, name='admin_calendario_cancha'),
 
 ]
+
 

@@ -123,7 +123,7 @@
     <!-- Hero Dinámico -->
       <header class="hero-container relative w-full h-[400px] overflow-hidden mb-0">
         <video id="heroVideo" autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover z-0">
-          <source src="{% static 'videos/1.mp4' %}" type="video/mp4">
+          <source src="{% static 'videos/5.mp4' %}" type="video/mp4">
           Tu navegador no soporta video HTML5.
         </video>
         <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent z-10"></div>
@@ -235,38 +235,49 @@
       </div>
     </section>
 
-    <!-- Estado Operacional de Canchas -->
-    <section class="px-8 lg:px-10 mb-10">
-      <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">🟢 Estado Operacional de Canchas</h2>
-      <div class="bg-white p-6 rounded-xl shadow-lg">
-        <table class="w-full text-sm text-left text-gray-700">
-          <thead class="bg-gray-200 text-gray-800">
-            <tr>
-              <th>#</th>
-              <th>Cancha</th>
-              <th>Tipo</th>
-              <th>Ubicación</th>
-              <th>Estado</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for cancha in canchas %}
-              <tr class="border-b">
-                <td>{{ forloop.counter }}</td>
-                <td>{{ cancha.nombre }}</td>
-                <td>{{ cancha.tipo }}</td>
-                <td>{{ cancha.ubicacion }}</td>
-                <td>{{ cancha.estado }}</td>
-                <td>
-                  <a href="{% url 'core:calendario_cancha' cancha.id %}" class="text-blue-600 hover:underline">Ver Calendario</a>
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    </section>
+<!-- Estado Operacional de Canchas -->
+<section class="px-8 lg:px-10 mb-10">
+  <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">🟢 Estado Operacional de Canchas</h2>
+  <div class="bg-white p-6 rounded-xl shadow-lg">
+    <table class="w-full text-sm text-left text-gray-700">
+      <thead class="bg-gray-200 text-gray-800">
+        <tr>
+          <th class="py-2 px-3">#</th>
+          <th class="py-2 px-3">Cancha</th>
+          <th class="py-2 px-3">Tipo</th>
+          <th class="py-2 px-3">Ubicación</th>
+          <th class="py-2 px-3">Estado</th>
+          <th class="py-2 px-3">Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cancha in canchas %}
+          <tr class="border-b hover:bg-gray-50 transition">
+            <td class="py-2 px-3 font-medium text-gray-600">{{ forloop.counter }}</td>
+            <td class="py-2 px-3">{{ cancha.nombre|title }}</td>
+            <td class="py-2 px-3">{{ cancha.tipo|title }}</td>
+            <td class="py-2 px-3">{{ cancha.ubicacion|upper }}</td>
+            <td class="py-2 px-3">
+              {% if cancha.estado == "disponible" %}
+                <span class="inline-block px-2 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded">Disponible</span>
+              {% elif cancha.estado == "ocupada" %}
+                <span class="inline-block px-2 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded">Ocupada</span>
+              {% else %}
+                <span class="inline-block px-2 py-1 text-xs font-semibold text-yellow-700 bg-yellow-100 rounded">{{ cancha.estado|title }}</span>
+              {% endif %}
+            </td>
+            <td class="py-2 px-3">
+              <a href="{% url 'core:admin_calendario_cancha' cancha.id %}"
+                 class="inline-block px-3 py-1 text-sm font-medium text-blue-600 border border-blue-600 rounded hover:bg-blue-600 hover:text-white transition">
+                 📅 Ver Calendario
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
 
     <!-- Footer -->
     <div class="mt-12 text-center text-gray-400 text-sm px-8 lg:px-10">

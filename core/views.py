@@ -10,6 +10,7 @@ from .forms import JugadorForm, ArbitroForm
 from core.forms import ReservaCanchaForm
 from django.utils import timezone
 
+
 # 🔐 Funciones auxiliares para verificar roles
 def is_admin(user):
     return user.is_authenticated and user.es_admin_aso
@@ -402,7 +403,7 @@ def registrar_resultado(request, partido_id):
 # 🗓️ Crear partido
 # ====================================================================================
 @login_required
-@user_passes_test(is_admin)
+@user_passes_test(lambda u: u.is_superuser or u.es_arbitro)
 def admin_create_match(request):
     form = PartidoForm(request.POST or None)
     if form.is_valid():
@@ -449,7 +450,7 @@ def player_reserve_court(request):
         'cancha': cancha
     })
     
-    from django.shortcuts import get_object_or_404
+
 
 @login_required
 @user_passes_test(lambda u: u.es_jugador)
@@ -600,7 +601,10 @@ def calendario_cancha(request, cancha_id):
 #calendario cancha estado admin
 @login_required
 @user_passes_test(is_admin)
-def admin_estado_canchas(request):
-    canchas = Cancha.objects.all()
-    return render(request, 'core/arbitros/estado_cancha.html', {'canchas': canchas})
-
+def admin_calendario_cancha(request, cancha_id):
+    cancha = get_object_or_404(Cancha, id=cancha_id)
+    reservas = ReservaCancha.objects.filter(cancha=cancha).order_by('fecha', 'hora_inicio')
+    return render(request, 'core/admin/calendario_cancha.html', {
+        'cancha': cancha,
+        'reservas': reservas
+    })

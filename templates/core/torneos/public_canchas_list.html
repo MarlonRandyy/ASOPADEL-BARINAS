@@ -1,29 +1,41 @@
 {% extends 'base.html' %}
-{% block title %}Canchas disponibles{% endblock %}
-{% block content %}
-<h2>🏟️ Todas las canchas registradas</h2>
-<p>Aquí verás el estado, ubicación y tipo de cada cancha disponible en Barinas.</p>
+{% block title %}Canchas disponibles | ASOPADAL BARINAS{% endblock %}
 
-<div class="grid-canchas">
+{% block content %}
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🏟️</span> Todas las canchas registradas
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 mt-2">
+      Aquí verás el estado, ubicación y tipo de cada cancha disponible en Barinas.
+    </p>
+  </div>
+
+  <!-- Tarjetas de canchas -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     {% for cancha in canchas %}
-        <div class="card-cancha {{ cancha.estado }}">
-            <h4>{{ cancha.nombre }}</h4>
-            <p><strong>Ubicación:</strong> {{ cancha.ubicacion }}</p>
-            <p><strong>Tipo:</strong> {{ cancha.tipo }}</p>
-            <p><strong>Estado:</strong>
-                {% if cancha.estado == 'disponible' %}
-                    ✅ Disponible
-                {% elif cancha.estado == 'reservada' %}
-                    🔴 Ocupada
-                {% elif cancha.estado == 'mantenimiento' %}
-                    ⚠️ En mantenimiento
-                {% else %}
-                    ❓ Estado desconocido
-                {% endif %}
-            </p>
-        </div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 space-y-3 border-l-4 {% if cancha.estado == 'disponible' %}border-green-500{% elif cancha.estado == 'reservada' %}border-red-500{% elif cancha.estado == 'mantenimiento' %}border-yellow-500{% else %}border-gray-400{% endif %}">
+        <h4 class="text-xl font-bold text-navy-dark dark:text-white">{{ cancha.nombre }}</h4>
+        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Ubicación:</strong> {{ cancha.ubicacion }}</p>
+        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Tipo:</strong> {{ cancha.tipo }}</p>
+        <p class="text-sm font-semibold">
+          <strong>Estado:</strong>
+          {% if cancha.estado == 'disponible' %}
+            <span class="text-green-600">✅ Disponible</span>
+          {% elif cancha.estado == 'reservada' %}
+            <span class="text-red-600">🔴 Ocupada</span>
+          {% elif cancha.estado == 'mantenimiento' %}
+            <span class="text-yellow-600">⚠️ En mantenimiento</span>
+          {% else %}
+            <span class="text-gray-500">❓ Estado desconocido</span>
+          {% endif %}
+        </p>
+      </div>
     {% empty %}
-        <p>No hay canchas registradas aún.</p>
+      <p class="text-center text-gray-500 dark:text-gray-400">No hay canchas registradas aún.</p>
     {% endfor %}
+  </div>
 </div>
 {% endblock %}

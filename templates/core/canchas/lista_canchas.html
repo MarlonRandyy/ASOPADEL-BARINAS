@@ -1,27 +1,57 @@
 {% extends 'base.html' %}
-{% block title %}Panel de Canchas{% endblock %}
+{% block title %}Panel de Canchas | ASO PADÉL{% endblock %}
 
 {% block content %}
-<h2>🏟️ Canchas registradas</h2>
-<p>Administra el estado y la disponibilidad de cada cancha.</p>
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🏟️</span> Canchas registradas
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 mt-2">
+      Administra el estado y la disponibilidad de cada cancha.
+    </p>
+  </div>
 
-<a href="{% url 'core:admin_create_court' %}" class="btn">➕ Registrar nueva cancha</a>
+  <!-- Botón crear cancha -->
+  <div class="mb-6 text-right">
+    <a href="{% url 'core:admin_create_court' %}" class="btn-verde inline-block px-6 py-2 rounded-lg font-semibold text-sm shadow-md">
+      ➕ Registrar nueva cancha
+    </a>
+  </div>
 
-<div class="grid-canchas">
-  {% for cancha in canchas %}
-    <div class="card-cancha">
-      <h3>{{ cancha.nombre }}</h3>
-      <p>{{ cancha.tipo }} - {{ cancha.ubicacion }}</p>
-      <span class="estado">{{ cancha.estado|title }}</span>
+  <!-- Tarjetas de canchas -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for cancha in canchas %}
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 space-y-3">
+        <h3 class="text-xl font-bold text-navy-dark dark:text-white">{{ cancha.nombre }}</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-300">{{ cancha.tipo }} - {{ cancha.ubicacion }}</p>
 
-      <a href="{% url 'core:admin_edit_court' cancha.id %}" class="btn">✏️ Editar</a>
-      <form method="POST" action="{% url 'core:admin_delete_court' cancha.id %}" style="display:inline;">
-        {% csrf_token %}
-        <button type="submit" class="btn-danger" onclick="return confirm('¿Eliminar esta cancha?')">🗑️ Eliminar</button>
-      </form>
-    </div>
-  {% empty %}
-    <p>No hay canchas registradas aún.</p>
-  {% endfor %}
+        <!-- Estado visual -->
+        {% if cancha.estado == 'disponible' %}
+          <span class="bg-accent-green text-white text-xs font-semibold px-3 py-1 rounded-full inline-block">🟢 Disponible</span>
+        {% elif cancha.estado == 'mantenimiento' %}
+          <span class="bg-accent-red text-white text-xs font-semibold px-3 py-1 rounded-full inline-block">🔧 Mantenimiento</span>
+        {% else %}
+          <span class="bg-accent-yellow text-navy-dark text-xs font-semibold px-3 py-1 rounded-full inline-block">🟡 Reservada</span>
+        {% endif %}
+
+        <!-- Acciones -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="{% url 'core:admin_edit_court' cancha.id %}" class="btn-editar px-4 py-2 rounded-lg text-sm font-semibold bg-yellow-400 text-navy-dark hover:bg-yellow-500 transition">
+            ✏️ Editar
+          </a>
+          <form method="POST" action="{% url 'core:admin_delete_court' cancha.id %}" onsubmit="return confirm('¿Eliminar esta cancha?');">
+            {% csrf_token %}
+            <button type="submit" class="btn-eliminar px-4 py-2 rounded-lg text-sm font-semibold bg-red-500 text-white hover:bg-red-600 transition">
+              🗑️ Eliminar
+            </button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-gray-500 dark:text-gray-400">No hay canchas registradas aún.</p>
+    {% endfor %}
+  </div>
 </div>
 {% endblock %}

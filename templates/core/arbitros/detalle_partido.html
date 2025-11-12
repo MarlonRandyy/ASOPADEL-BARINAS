@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Detalle del Partido | ASO PADÉL{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-light dark:bg-navy-dark p-6 md:p-10 font-sans">
+  <!-- Encabezado -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-navy-dark dark:text-white flex items-center">
+      <span class="text-sky-padel text-4xl mr-3">🎾</span> {{ partido.torneo.nombre }} - {{ partido.fase }}
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 mt-2">
+      📅 Fecha: <strong>{{ partido.fecha }}</strong> | 🕒 Hora: <strong>{{ partido.hora }}</strong>
+    </p>
+    <p class="text-gray-600 dark:text-gray-300 mt-1">
+      🏟️ Cancha: <strong>{{ partido.cancha.nombre }}</strong>
+    </p>
+  </div>
+
+  <!-- Detalle del partido -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 space-y-6 max-w-3xl mx-auto">
+    <div>
+      <h3 class="text-lg font-semibold text-navy-dark dark:text-white mb-2">👥 Jugadores</h3>
+      <p class="text-gray-700 dark:text-gray-200">
+        {% for jugador in partido.jugadores.all %}
+          {{ jugador.nombre }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-navy-dark dark:text-white mb-2">📊 Marcador</h3>
+      <p class="text-gray-700 dark:text-gray-200">
+        {% if partido.marcador %}
+          <span class="bg-accent-green text-white px-3 py-1 rounded-full text-sm font-semibold">
+            {{ partido.marcador }}
+          </span>
+        {% else %}
+          <span class="text-gray-500 dark:text-gray-400 italic">Marcador no registrado</span>
+        {% endif %}
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-navy-dark dark:text-white mb-2">📝 Observaciones</h3>
+      <p class="text-gray-700 dark:text-gray-200">
+        {% if partido.observaciones %}
+          {{ partido.observaciones }}
+        {% else %}
+          <span class="text-gray-500 dark:text-gray-400 italic">Sin observaciones registradas</span>
+        {% endif %}
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
